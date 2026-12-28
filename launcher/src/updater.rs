@@ -152,4 +152,22 @@ mod tests {
         let no_hash = r#"{"name":"a.apk","size":5,"browser_download_url":"https://x"}"#;
         assert!(pick(release("v1.0.0", no_hash), "0.9.1").is_err());
     }
+
+    /// Descarga la última versión publicada como si la app fuera muy antigua.
+    #[tokio::test]
+    #[ignore = "necesita Internet"]
+    async fn downloads_published_release() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::create(dir.path().to_path_buf(), dir.path().join("runtimes")).unwrap();
+        let config = crate::config::Config::load(dir.path()).unwrap();
+        let http = crate::downloader::client().unwrap();
+        let repo = &config.update_repo;
+        let update = check(&http, repo, "0.0.1").await.unwrap().unwrap();
+        let (progress, _rx) = Progress::channel();
+        let apk = fetch(&http, &paths, &update, &progress).await.unwrap();
+        assert_eq!(std::fs::metadata(apk).unwrap().len(), update.size);
+        assert_eq!(check(&http, repo, &update.version).await.unwrap(), None);
+        clean(&paths);
+        assert!(!folder(&paths).exists());
+    }
 }

@@ -25,7 +25,8 @@ fi
 
 (cd Pojlib && ./gradlew assembleRelease --console=plain)
 [ -d launcher/gen/android ] || scripts/android-init.sh
-(cd launcher && CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$OPENFORGE_TOOLS/target-android}" \
+(cd launcher && RUSTC_WRAPPER="$ROOT/scripts/rustc-remap.sh" \
+    CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$OPENFORGE_TOOLS/target-android}" \
     npx tauri android build --apk --target aarch64)
 
 mkdir -p out
@@ -35,4 +36,8 @@ OUT="$ROOT/out/OpenForgeVR-$VERSION.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KEYS/release.jks" --ks-pass "file:$KEYS/password" "$OUT"
 rm -f "$OUT.idsig"
 "$BUILD_TOOLS/apksigner" verify --min-sdk-version 33 "$OUT"
+if unzip -p "$OUT" "lib/*" | grep -aF "$HOME/" > /dev/null; then
+    echo "El APK contiene rutas de este ordenador" >&2
+    exit 1
+fi
 (cd out && sha256sum "OpenForgeVR-$VERSION.apk" | tee "OpenForgeVR-$VERSION.apk.sha256")
