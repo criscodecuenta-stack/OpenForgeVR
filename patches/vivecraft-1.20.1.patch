@@ -1,0 +1,121 @@
+diff --git a/build.gradle b/build.gradle
+index e51726af..4ffc146e 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -32,7 +32,9 @@ subprojects {
+         implementation("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-macos") { transitive = false }
+         implementation("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-windows") { transitive = false }
+ 
+-        implementation("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}")
++        // OpenForge VR: same LWJGL as Pojlib; its Struct class differs from 3.3.1.
++        implementation("org.lwjgl:lwjgl:${rootProject.lwjgl_version}")
++        implementation("QuestCraftPlusPlus:lwjgl3:${rootProject.lwjgl_version}:lwjgl-openxr-${rootProject.lwjgl_version}")
+ 
+         //implementation("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}")
+         implementation("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-linux")
+diff --git a/common/src/main/java/org/lwjgl/openxr/XrGraphicsBindingOpenGLESAndroidKHR.java b/common/src/main/java/org/lwjgl/openxr/XrGraphicsBindingOpenGLESAndroidKHR.java
+index 1dbf8688..6be5fabd 100644
+--- a/common/src/main/java/org/lwjgl/openxr/XrGraphicsBindingOpenGLESAndroidKHR.java
++++ b/common/src/main/java/org/lwjgl/openxr/XrGraphicsBindingOpenGLESAndroidKHR.java
+@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
+ import org.lwjgl.BufferUtils;
+ import org.lwjgl.system.*;
+ 
+-public class XrGraphicsBindingOpenGLESAndroidKHR extends Struct implements NativeResource {
++public class XrGraphicsBindingOpenGLESAndroidKHR extends Struct<XrGraphicsBindingOpenGLESAndroidKHR> implements NativeResource {
+     public static final int SIZEOF;
+     public static final int ALIGNOF;
+     public static final int TYPE;
+diff --git a/common/src/main/java/org/lwjgl/openxr/XrGraphicsRequirementsOpenGLESKHR.java b/common/src/main/java/org/lwjgl/openxr/XrGraphicsRequirementsOpenGLESKHR.java
+index b55039f2..e3dd2844 100644
+--- a/common/src/main/java/org/lwjgl/openxr/XrGraphicsRequirementsOpenGLESKHR.java
++++ b/common/src/main/java/org/lwjgl/openxr/XrGraphicsRequirementsOpenGLESKHR.java
+@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
+ import org.lwjgl.BufferUtils;
+ import org.lwjgl.system.*;
+ 
+-public class XrGraphicsRequirementsOpenGLESKHR extends Struct implements NativeResource {
++public class XrGraphicsRequirementsOpenGLESKHR extends Struct<XrGraphicsRequirementsOpenGLESKHR> implements NativeResource {
+     public static final int SIZEOF;
+     public static final int ALIGNOF;
+     public static final int TYPE;
+diff --git a/common/src/main/java/org/lwjgl/openxr/XrInstanceCreateInfoAndroidKHR.java b/common/src/main/java/org/lwjgl/openxr/XrInstanceCreateInfoAndroidKHR.java
+index 111b2011..f28468bb 100644
+--- a/common/src/main/java/org/lwjgl/openxr/XrInstanceCreateInfoAndroidKHR.java
++++ b/common/src/main/java/org/lwjgl/openxr/XrInstanceCreateInfoAndroidKHR.java
+@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
+ import org.lwjgl.BufferUtils;
+ import org.lwjgl.system.*;
+ 
+-public class XrInstanceCreateInfoAndroidKHR extends Struct implements NativeResource {
++public class XrInstanceCreateInfoAndroidKHR extends Struct<XrInstanceCreateInfoAndroidKHR> implements NativeResource {
+     public static final int SIZEOF;
+     public static final int ALIGNOF;
+     public static final int TYPE;
+diff --git a/common/src/main/java/org/lwjgl/openxr/XrLoaderInitInfoAndroidKHR.java b/common/src/main/java/org/lwjgl/openxr/XrLoaderInitInfoAndroidKHR.java
+index 5e1e4fdb..ef8d52f3 100644
+--- a/common/src/main/java/org/lwjgl/openxr/XrLoaderInitInfoAndroidKHR.java
++++ b/common/src/main/java/org/lwjgl/openxr/XrLoaderInitInfoAndroidKHR.java
+@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
+ import org.lwjgl.BufferUtils;
+ import org.lwjgl.system.*;
+ 
+-public class XrLoaderInitInfoAndroidKHR extends Struct implements NativeResource {
++public class XrLoaderInitInfoAndroidKHR extends Struct<XrLoaderInitInfoAndroidKHR> implements NativeResource {
+     public static final int SIZEOF;
+     public static final int ALIGNOF;
+     public static final int TYPE;
+diff --git a/forge/build.gradle b/forge/build.gradle
+index 35d116f3..eb5f6420 100644
+--- a/forge/build.gradle
++++ b/forge/build.gradle
+@@ -66,17 +66,15 @@ dependencies {
+     forgeRuntimeLibrary("com.illposed.osc:javaosc-core:0.9") { transitive = false }
+ 
+     // Use custom OpenXR lib for Android and GLES bindings
+-    forgeRuntimeLibrary("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}")
++    forgeRuntimeLibrary("QuestCraftPlusPlus:lwjgl3:${rootProject.lwjgl_version}:lwjgl-openxr-${rootProject.lwjgl_version}")
+     forgeRuntimeLibrary("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-linux")
+     forgeRuntimeLibrary("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-windows")
+ 
+     // shadow the natives
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-linux") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-macos") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-windows") { transitive = false }
+ 
+-    bundle("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}") { transitive = false }
++    // OpenForge VR: no OpenVR here. Pojlib's LWJGL already has that package, and Forge
++    // refuses to start when two modules contain the same one.
++    bundle("QuestCraftPlusPlus:lwjgl3:${rootProject.lwjgl_version}:lwjgl-openxr-${rootProject.lwjgl_version}") { transitive = false }
+     bundle("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-linux") { transitive = false }
+     bundle("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-windows") { transitive = false }
+ 
+diff --git a/gradle.properties b/gradle.properties
+index 9bd1a0c3..d2dcc89b 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -7,7 +7,7 @@ archives_base_name=vivecraft
+ mod_version=1.2.5
+ maven_group=org.vivecraft
+ 
+-lwjgl_version=3.3.1
++lwjgl_version=3.3.3
+ mixin_extras_version=0.4.1
+ 
+ architectury_version=9.2.14
+diff --git a/gradlew b/gradlew
+old mode 100644
+new mode 100755
+diff --git a/settings.gradle b/settings.gradle
+index ce213dfa..5666d251 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -10,5 +10,7 @@ pluginManagement {
+ include("common")
+ include("stubs")
+ include("fabric")
++// OpenForge VR: QuestCraft only builds Fabric here; the launcher also needs Forge.
++include("forge")
+ 
+ rootProject.name = "vivecraft"

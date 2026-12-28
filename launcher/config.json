@@ -1,0 +1,23 @@
+{
+  "microsoft_client_id": "TU_CLIENT_ID",
+  "min_mc_version": "1.19.2",
+  "max_mc_version": "1.21.11",
+  "fabric_loader_version": "0.20.1",
+  "forge": {
+    "1.20.1": {
+      "version": "1.20.1-47.4.32",
+      "installer_sha256": "bb9c8b89d6ec14ada5b9c7bd46c9465f6cda655e6dac5a9dd4ebf0d53d0c88c3"
+    },
+    "1.21.11": {
+      "version": "1.21.11-61.2.6",
+      "installer_sha256": "f02cb46e0fff3d4a5ae6ee573880bff07b0f38e48438cea431af2fc00c082319"
+    }
+  },
+  "jre_url": "https://github.com/QuestCraftPlusPlus/android-openjdk-build-multiarch/releases/download/jre22-6.0.0/JRE-21.zip",
+  "jre_sha256": "baaeca050369c47032b97599bf4b6b87619635d24279f86b1166690bf1e74cdc",
+  "game_client_class": "pojlib.game.GameClient",
+  "updater_class": "pojlib.game.AppUpdater",
+  "update_repo": "criscodecuenta-stack/OpenForgeVR",
+  "log_max_bytes": 1048576,
+  "log_keep_files": 5
+}

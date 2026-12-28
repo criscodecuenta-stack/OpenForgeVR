@@ -1,0 +1,1468 @@
+{
+  "1.21.11": [
+    {
+      "title": "Vivecraft",
+      "version": "1.3.7",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/6.0.1-1.21.11/vivecraft.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft.jar",
+      "size": 8199354,
+      "sha512": "c00deb9c56d4860d15e338413df1c8cacc0c85ea64f3cee4f538a3b0a294c953a96489501673227ceb2a7301f76d4c6147ce195128bb30338dc4ca920c112a6c",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.141.3+1.21.11",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/i5tSkVBH/fabric-api-0.141.3%2B1.21.11.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.141.3+1.21.11.jar",
+      "size": 2412693,
+      "sha512": "c20c017e23d6d2774690d0dd774cec84c16bfac5461da2d9345a1cd95eee495b1954333c421e3d1c66186284d24a433f6b0cced8021f62e0bfa617d2384d0471",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.11-0.8.7-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/UddlN6L4/sodium-fabric-0.8.7%2Bmc1.21.11.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.8.7+mc1.21.11.jar",
+      "size": 1870358,
+      "sha512": "d7f035d6112eaac92cf0f11e4426db631fca5a7115dd355c2126efee4255b648a0102552bbf7b22a7eae9203d08f8740435842bfddcd94e2434f51b57ee9c641",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.11-0.21.4-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Ow7wA0kG/lithium-fabric-0.21.4%2Bmc1.21.11.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.21.4+mc1.21.11.jar",
+      "size": 900462,
+      "sha512": "f14a5c3d2fad786347ca25083f902139694f618b7c103947f2fd067a7c5ee88a63e1ef8926f7d693ea79ed7d00f57317bae77ef9c2d630bf5ed01ac97a752b94",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Q3Dusz2j/BadOptimizations-2.4.1-1.21.11.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.11.jar",
+      "size": 269545,
+      "sha512": "ff91f1866f21a13a32d379080b8efb5d4e07577591228c1d307b34d052696c9bdcbaf7706208dfbac56abc2c29482a15edcbf11f69fc0a01e459c4c20a5c2c28",
+      "core": false
+    },
+    {
+      "title": "Fast Noise",
+      "version": "1.0.29+1.21.11",
+      "url": "https://cdn.modrinth.com/data/OnlVIpq5/versions/iokxBbTT/zfastnoise-1.0.29%2B1.21.11.jar",
+      "project_id": "OnlVIpq5",
+      "file_name": "zfastnoise-1.0.29+1.21.11.jar",
+      "size": 455559,
+      "sha512": "18151ac6e803f7ff0ddcfc8680238ee052b0ae3fddafa8d2773a37de9965a41b8a0264591523f76361290ed40a44be6a448fb4d84e8e8a386a52f3292b9bc013",
+      "core": false
+    },
+    {
+      "title": "ModernFix-mVUS",
+      "version": "5.26.2-build.1",
+      "url": "https://cdn.modrinth.com/data/TjSm1wrD/versions/6q6pkhVP/modernfix-5.26.2-build.1.jar",
+      "project_id": "TjSm1wrD",
+      "file_name": "modernfix-5.26.2-build.1.jar",
+      "size": 627253,
+      "sha512": "d57be559b6d2ee802df3617a7d44586f690db27998cfc04f195ec645a754a9be9fcd7e824313671711b0e318720f39f0e96db46727a21ff17b4fa3187fbdf399",
+      "core": false
+    },
+    {
+      "title": "Better Biome Blend",
+      "version": "1.21.11-1.4.0-fabric",
+      "url": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/U8nFJ6Uo/betterbiomeblend-fabric-1.21.11-1.4.0.jar",
+      "project_id": "Rs6c7WyL",
+      "file_name": "betterbiomeblend-fabric-1.21.11-1.4.0.jar",
+      "size": 70313,
+      "sha512": "d2d1728a36f4a8fd00f0c581c052040f71d6761aa7866b663bdfbdb69d8686d98893ebfc789cab8a3811f10cf176b70c1e957d1b6fa967a030106c0755db1d4c",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/WORDhU8n/entityculling-fabric-1.10.1-mc1.21.11.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.11.jar",
+      "size": 1585638,
+      "sha512": "93fac75432afb97f286827190b3e0363775e013946e22bc62cd86b1d0e0c10c1e7dbd520ca22a9445acb1f50afca38c12d41a4f9a4d3685218287bb7cad237b8",
+      "core": false
+    }
+  ],
+  "1.21.10": [
+    {
+      "title": "Vivecraft",
+      "version": "1.3.4.1",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/v6.0.1-1.21.10/Vivecraft.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "Vivecraft.jar",
+      "size": 8142929,
+      "sha512": "a6fd7b43d9289789c41a3ce80d7de5130536a9d58f1008821c288218ba636b0ed5c3645c3ff235a457d855f342884b2f35a8cd46b1f3219e33e7015fbc3b96f4",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.138.4+1.21.10",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/tV4Gc0Zo/fabric-api-0.138.4%2B1.21.10.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.138.4+1.21.10.jar",
+      "size": 2375888,
+      "sha512": "5e64c53391dfd1c059777d671c52be17a4e27a29d9bd7340ea9e3f55ce7a770b38db0a15e0966e981ee8c1b9372fb89543a278521624689268acebb85bd5c6e9",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.10-0.7.3-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/sFfidWgd/sodium-fabric-0.7.3%2Bmc1.21.10.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.7.3+mc1.21.10.jar",
+      "size": 1676903,
+      "sha512": "1cccdc75d972f5c176a488dcc84cce7320b608a2d105412f2847245affbf5aa22b1995eda392132453fa6e1a9154ac99a87acaf8d7989b9f1a23ac1059a93daf",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "20.0.149+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/qMxkrrmq/cloth-config-20.0.149-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-20.0.149-fabric.jar",
+      "size": 1150288,
+      "sha512": "df1d9e0349dc64fc0859f17b65b67b0d7745a26b4905e87fc148ddebc0285de51a3255848599f0d5ee24f6aab00fbac4849d40bb9052936eaa452d216c7ada62",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "8.1.0-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/bPLllEgi/ferritecore-8.1.0-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-8.1.0-fabric.jar",
+      "size": 82450,
+      "sha512": "0596c83d69867380260e20500e5ab184415a1178317464c2b7c8c68a87db435fbe7a80b22b4f50b56558d6506f7dbb35ad7bda16f46eab5b79d38f0d726f08f5",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "1.5.0-beta2",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/nASRyMbu/moreculling-fabric-1.21.9-1.5.0-beta.2.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-fabric-1.21.9-1.5.0-beta.2.jar",
+      "size": 349186,
+      "sha512": "94a1fc8a75a2db1fa1d4b6296bca6ecc4b8ece318e9621ee6b3d02db66d44afb0cd7fdf79ba20f8c6470a1cbdbc99273a407fbed9b128ec6d693361fac7b5225",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.10-0.20.1-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/NsswKiwi/lithium-fabric-0.20.1%2Bmc1.21.10.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.20.1+mc1.21.10.jar",
+      "size": 835455,
+      "sha512": "79b2892d123f3bb12649927dd8fccc25c955ff38a19f3aba7cd0180c4cf5506c2a76d49418b13050f90bba7bb59f3623af06e8a275e2ae8c63808084043902bb",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.13.5+1.21.10-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/ntac1Na0/ImmediatelyFast-Fabric-1.13.5%2B1.21.10.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.13.5+1.21.10.jar",
+      "size": 310340,
+      "sha512": "184fd52f65f49a5acdfc9e2faf1ccd0a13b59c9d40ae8f2f1938a8ab9a5ecec973d453a8fa3985d74b64a909f41c870a8e1fc18b72518b04d4b19c74c416649d",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.10",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/O9LmWYR7/krypton-0.2.10.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.10.jar",
+      "size": 270195,
+      "sha512": "4dcd7228d1890ddfc78c99ff284b45f9cf40aae77ef6359308e26d06fa0d938365255696af4cc12d524c46c4886cdcd19268c165a2bf0a2835202fe857da5cab",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/dOFYYhIv/BadOptimizations-2.4.1-1.21.10.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.10.jar",
+      "size": 280916,
+      "sha512": "f6a96fb3cbd8db2dc6af402c591f0c6f8259e8df9d7799c55e013fb00503b7585ffb45b6f05d7d4cf9b270af7c625bd74d17e8bd72d2b2e8d1141bde90b35268",
+      "core": false
+    },
+    {
+      "title": "Better Biome Reblend",
+      "version": "1.5.2",
+      "url": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar",
+      "project_id": "Xh8hkQmD",
+      "file_name": "betterbiomeblend-1.5.2.jar",
+      "size": 275755,
+      "sha512": "dbd8caa967f2537a61e4a8d199e6a55f27418db521d8a11f1aa77e1dcc02ea340f5077b12c4053114db886fa3b0f8168e36231c22bde292d388952f34202391e",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/v0AYUtT6/entityculling-fabric-1.10.1-mc1.21.10.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.10.jar",
+      "size": 1585497,
+      "sha512": "c4453ecd141c0f837b1bbae46e19ffe82b27e0ad72aa3ea43d971be2441a296be3b98617fdfb50334fd6319d9d6e1a55f94eeb26d5a6928a9b7f1d12562a125e",
+      "core": false
+    }
+  ],
+  "1.21.8": [
+    {
+      "title": "Vivecraft",
+      "version": "1.3.4",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.8-1.2.5-OpenXR/vivecraft-1.21.8-1.3.4-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.21.8-1.3.4-fabric.jar",
+      "size": 8033303,
+      "sha512": "132eba4bcec37a0340148012d9a216b942c8fcffa10cd88f586b27cdee6bb2e35cf77e31ddb2c9e21ac179cea6c7f572b1756a78031e16f8af565f56d8502289",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.136.1+1.21.8",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/g58ofrov/fabric-api-0.136.1%2B1.21.8.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.136.1+1.21.8.jar",
+      "size": 2269700,
+      "sha512": "eb1a6b5fc9912c68409493f10f43c3b61adda1d789ede9c83b16d0a95a2eb96bd630472866e163960479eb1b4d1196d09ade5aadc9da62624e800640c706c4a9",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.8-0.7.3-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/7pwil2dy/sodium-fabric-0.7.3%2Bmc1.21.8.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.7.3+mc1.21.8.jar",
+      "size": 1621285,
+      "sha512": "2c7fe998cd7d20c6decdc944df733db870ab364a64cfdbd4c504c1f4f11d3e41dc1b29555e73fbafc051b4c4fbfbd7b5262d13b9d874f4b1b8860de8aefeac53",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "19.0.147+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/cz0b1j8R/cloth-config-19.0.147-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-19.0.147-fabric.jar",
+      "size": 1149126,
+      "sha512": "924b7e9bf6da670b936c3eaf3a2ba7904a05eff4fd712acf8ee62e587770c05a225109d3c0bdf015992e870945d2086aa00e738f90b3b109e364b0105c08875a",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "8.0.4-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/LdlksamY/ferritecore-8.0.4-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-8.0.4-fabric.jar",
+      "size": 82475,
+      "sha512": "8be6c49aa5900f434c082f505a48cf6bafc70bb43e9b9d4e0e42524605d2d22f968bc3a0c0048190a5296fd3cc696d8c3a7329dc8a022792f920e83ece47e5b6",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "1.4.0-beta.2",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/ivOsScf8/moreculling-fabric-1.21.8-1.4.0-beta.2.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-fabric-1.21.8-1.4.0-beta.2.jar",
+      "size": 347182,
+      "sha512": "8c429895fa268c611f6421b8fb744857eba56ce178949e503682dccd29c6e85246824df061fd475cb449f6173c01e65c8aecef25b0a24b98e5b0667a80afc041",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.8-0.18.1-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/qxIL7Kb8/lithium-fabric-0.18.1%2Bmc1.21.8.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.18.1+mc1.21.8.jar",
+      "size": 839866,
+      "sha512": "ef3e0820c7c831c352cbd5afa4a1f4ff73db0fa3c4e4428ba35ad2faeb8e7bce8ae4805a04934be82099012444a70c0a2cf2049f2af95fe688ca84d94d1c4672",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.12.5+1.21.8-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/iNldtLH8/ImmediatelyFast-Fabric-1.12.5%2B1.21.8.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.12.5+1.21.8.jar",
+      "size": 306770,
+      "sha512": "33904695621874117d68445d5ca53ad7f9d61e35c5c17bcd2bd87e902663ebff82343296eaae2f2098de6fce326cfe9155b25cc91d68c3060b6a08b930f1cfbe",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.9",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/neW85eWt/krypton-0.2.9.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.9.jar",
+      "size": 270170,
+      "sha512": "2e2304b1b17ecf95783aee92e26e54c9bfad325c7dfcd14deebf9891266eb2933db00ff77885caa083faa96f09c551eb56f93cf73b357789cb31edad4939ffeb",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/9s4ZpGFq/BadOptimizations-2.4.1-1.21.6-21.8.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.6-21.8.jar",
+      "size": 283791,
+      "sha512": "74b460bb0792e00b5da906f17dba004232268074800c20fd1f365a3550723b9966c068eb66549b1cf74934ab3a84ae31a1b8f1359d3e41d2e179f577dda679a9",
+      "core": false
+    },
+    {
+      "title": "Better Biome Reblend",
+      "version": "1.5.2",
+      "url": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar",
+      "project_id": "Xh8hkQmD",
+      "file_name": "betterbiomeblend-1.5.2.jar",
+      "size": 275755,
+      "sha512": "dbd8caa967f2537a61e4a8d199e6a55f27418db521d8a11f1aa77e1dcc02ea340f5077b12c4053114db886fa3b0f8168e36231c22bde292d388952f34202391e",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/XIx9BhPO/entityculling-fabric-1.10.1-mc1.21.8.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.8.jar",
+      "size": 1576803,
+      "sha512": "4712207997600adc32ca8a57a4e517a9d907c2e346148f2cf8c9964a4c672f2bf524d0ba3a2b30539458e90838ca25dc712cd0b974c12a3e98ab9ef2cc2b030b",
+      "core": false
+    }
+  ],
+  "1.21.5": [
+    {
+      "title": "Vivecraft",
+      "version": "1.3.4",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.5-1.2.5-OpenXR/vivecraft-1.21.5-1.3.4-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.21.5-1.3.4-fabric.jar",
+      "size": 8016634,
+      "sha512": "b66b38a0a238f85f0e6bc477a5e8b0fd4909d704f1233f4be52ee48ca4ad4ea7065aab9ab7a1a824e5d126304ca7bfddb7d7cce1c8c7e90c18b092493b8a6a0c",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.128.2+1.21.5",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/kKEGlsne/fabric-api-0.128.2%2B1.21.5.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.128.2+1.21.5.jar",
+      "size": 2248994,
+      "sha512": "0e42b72d1a63a45c1b64cdabafd15f4d236bbda5521964d687afa1f833d4022f96c7ffab5dd4471aba0190be588f092d156bf14a50b794895fb3286ec899bcf7",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.5-0.6.13-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/DA250htH/sodium-fabric-0.6.13%2Bmc1.21.5.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.6.13+mc1.21.5.jar",
+      "size": 1336477,
+      "sha512": "4cddd0b8f5392278002e6cd4c91f20a9e4b17e7ba38c1a2dcc419ca4b0b856366e247101beedaff9f021664523ab32c51acf7fb4dd2b411367c06f9edeb2108d",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "18.0.145+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/qA00xo1O/cloth-config-18.0.145-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-18.0.145-fabric.jar",
+      "size": 1152219,
+      "sha512": "2752215fdc303598f0e98208a3ddae404c413aa3de22f5e2db2f2cc2c7813f08a1731da6778a6b9056a6ebe3b74919fce67abd14332269ad0a353bdc6e9e92c4",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "8.0.4-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/LdlksamY/ferritecore-8.0.4-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-8.0.4-fabric.jar",
+      "size": 82475,
+      "sha512": "8be6c49aa5900f434c082f505a48cf6bafc70bb43e9b9d4e0e42524605d2d22f968bc3a0c0048190a5296fd3cc696d8c3a7329dc8a022792f920e83ece47e5b6",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "1.3.1",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/MDkI6Huh/moreculling-fabric-1.21.5-1.3.1.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-fabric-1.21.5-1.3.1.jar",
+      "size": 348681,
+      "sha512": "b207146df0ff4ba042e651722320430bae3708e6a6363229ed12c87df31181667a53ee622b85561e31fb3a1534444d48b8b7de9c4e0f174c12a4d7029d4e880a",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.5-0.16.3-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/xcELvp6R/lithium-fabric-0.16.3%2Bmc1.21.5.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.16.3+mc1.21.5.jar",
+      "size": 791052,
+      "sha512": "42d1538caa913bb35e76208efc14bce3e89fb01e8dbd7cf2a3b8576377d83d2d2f63a207cb7b6f081e20b00e5edff8d01e94a52d89e8c9ce9e3dfecc3fac4d78",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.9.7+1.21.5-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/AJh4ziDx/ImmediatelyFast-Fabric-1.9.7%2B1.21.5.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.9.7+1.21.5.jar",
+      "size": 228032,
+      "sha512": "9d44c50c1223f3014891c569d9fa2e64fecbb598df2727672cb89d20a69c8941c3c30de31100f3dc027f277ecf125ae3f238742fc4a1697001108547fed2e54d",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.9",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/neW85eWt/krypton-0.2.9.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.9.jar",
+      "size": 270170,
+      "sha512": "2e2304b1b17ecf95783aee92e26e54c9bfad325c7dfcd14deebf9891266eb2933db00ff77885caa083faa96f09c551eb56f93cf73b357789cb31edad4939ffeb",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/KsC2V6FQ/BadOptimizations-2.4.1-1.21.2-21.5.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.2-21.5.jar",
+      "size": 282678,
+      "sha512": "e097cbaf9df0bd82b95d34261f6bd811182c4e2d527e0c352bcb8e7de76ef0e740b8a9f4fa25da24c4bdcf01a8e8bdd9f59b0cd9919d4e9890244ba4f874b4db",
+      "core": false
+    },
+    {
+      "title": "Better Biome Reblend",
+      "version": "1.5.2",
+      "url": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar",
+      "project_id": "Xh8hkQmD",
+      "file_name": "betterbiomeblend-1.5.2.jar",
+      "size": 275755,
+      "sha512": "dbd8caa967f2537a61e4a8d199e6a55f27418db521d8a11f1aa77e1dcc02ea340f5077b12c4053114db886fa3b0f8168e36231c22bde292d388952f34202391e",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/nffrwzJs/entityculling-fabric-1.10.1-mc1.21.5.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.5.jar",
+      "size": 1575467,
+      "sha512": "7a3dbc0f0662188c92692ff2c37655713e1a3e3b3b94dbcbc345b44ec75da45a7159be3e6a409c584d85497a82cc085de7a9090053ccd48f8ae49959e6a012c5",
+      "core": false
+    }
+  ],
+  "1.21.4": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.4-1.2.1-openxr/vivecraft-1.21.4-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.21.4-1.2.5-fabric.jar",
+      "size": 7486318,
+      "sha512": "ef52fff32a63acc0d133eda5d5b944760fcc5f353badb0e14bfc74eaa1c649f197d428d68d97a9d4c43a7faf7adce3ab445afba04f7f5625bf0417e6649df5f6",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.119.4+1.21.4",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/p96k10UR/fabric-api-0.119.4%2B1.21.4.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.119.4+1.21.4.jar",
+      "size": 2149128,
+      "sha512": "16b679f6a42549ca3b6bc147de710b2c8ba2d5e4661ed88df22782c05a4a5f6c1163d7b13867687ed91acde0fdfe5a5037d05662431c946865b58396284e7ee7",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.4-0.6.13-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/c3YkZvne/sodium-fabric-0.6.13%2Bmc1.21.4.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.6.13+mc1.21.4.jar",
+      "size": 1306799,
+      "sha512": "2c72ca2ddfd27e29ff6c24fccdf6f3d80857bd1014c707017f96cb4a424f94918e53ba21d85f22e3c9171803f8d2c12c99ae857d38d8e85546cc65960b95a2f1",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "17.0.144+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/TJ6o2sr4/cloth-config-17.0.144-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-17.0.144-fabric.jar",
+      "size": 1152857,
+      "sha512": "ecc59da51149250284b0752475c7b328e0b0325888948391597afc638d6e67fa436297af12d2067376de0098ffa6ca86aa3b8d6011356c179222404c701c6345",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "7.1.3-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/7KqeXPRS/ferritecore-7.1.3-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-7.1.3-fabric.jar",
+      "size": 109879,
+      "sha512": "74487d6efa6e973914665d0fdf366156c47e26a0e52a492ec5d5b68d7ea331535fa2cb46eb95a8846e3b2f0318bbcfdff3885df0bfce1bc83696b211d95e9863",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.20.3+mc1.21.4",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/ZGxQddYr/modernfix-fabric-5.20.3%2Bmc1.21.4.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.20.3+mc1.21.4.jar",
+      "size": 436498,
+      "sha512": "ae49114c92a048c9ce79e197fc4df028e186cf13546e710f72247382fa8076f0b70d6aa3224951f4a36c886ca236f099a011f20b021a2b0d1a75c631da4d7d52",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "1.2.10",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/gWgOJqk8/moreculling-fabric-1.21.4-1.2.10.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-fabric-1.21.4-1.2.10.jar",
+      "size": 349756,
+      "sha512": "b1e14bd0dd03cb05057a0a28f91da31b504f350659dbcd4128c449579c277a0e2d56eb25f99e36f860f3a580247f15fd8ff7a1d40b50bc96bdda050e207e808a",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.4-0.15.3-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/u8pHPXJl/lithium-fabric-0.15.3%2Bmc1.21.4.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.15.3+mc1.21.4.jar",
+      "size": 797555,
+      "sha512": "b8b541c0e968571c8972872b342e34b92573bc9210d455dc1349589f30a67a90d930dbfd99b176ab9b110350ceb53e11118378dc13a35e83a9090826627bdac0",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.8.6+1.21.4-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/CFJfGS8F/ImmediatelyFast-Fabric-1.8.6%2B1.21.4.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.8.6+1.21.4.jar",
+      "size": 338560,
+      "sha512": "3e2f5bb57caf2914bbdfeb091eac28d6c821ab8437918f184d8c344d9eb879b1754307fe289fd5b356c5f2f74fce4a59377d2e4eb0f4884103b995c2ec430322",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.8",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Acz3ttTp/krypton-0.2.8.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.8.jar",
+      "size": 161045,
+      "sha512": "5f8cf96c79bfd4d893f1d70da582e62026bed36af49a7fa7b1e00fb6efb28d9ad6a1eec147020496b4fe38693d33fe6bfcd1eebbd93475612ee44290c2483784",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/KsC2V6FQ/BadOptimizations-2.4.1-1.21.2-21.5.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.2-21.5.jar",
+      "size": 282678,
+      "sha512": "e097cbaf9df0bd82b95d34261f6bd811182c4e2d527e0c352bcb8e7de76ef0e740b8a9f4fa25da24c4bdcf01a8e8bdd9f59b0cd9919d4e9890244ba4f874b4db",
+      "core": false
+    },
+    {
+      "title": "Better Biome Reblend",
+      "version": "1.5.2",
+      "url": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar",
+      "project_id": "Xh8hkQmD",
+      "file_name": "betterbiomeblend-1.5.2.jar",
+      "size": 275755,
+      "sha512": "dbd8caa967f2537a61e4a8d199e6a55f27418db521d8a11f1aa77e1dcc02ea340f5077b12c4053114db886fa3b0f8168e36231c22bde292d388952f34202391e",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/4eZGoaql/entityculling-fabric-1.10.1-mc1.21.4.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.4.jar",
+      "size": 1576625,
+      "sha512": "3fceb3527cf9388b18980d7573acf22e32bf16f0e7e0d3c00273c9186c43af3a448ed7f5d845b933ad52e736ec06282cd06bbac013521f0c36509b7946f3cc94",
+      "core": false
+    }
+  ],
+  "1.21.1": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.21.1-1.2.1-openxr/vivecraft-1.21.1-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.21.1-1.2.5-fabric.jar",
+      "size": 7483924,
+      "sha512": "9327dc41782d854dcceef2d700ec3334b1d0d4ca6dd142f01799d2ae781fba5defbf38e41b2e4dc98bd538329fee604d26a0d5fddb38341cf9e667960238567f",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.116.11+1.21.1",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/IpaMcBLh/fabric-api-0.116.11%2B1.21.1.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.116.11+1.21.1.jar",
+      "size": 2426356,
+      "sha512": "756b8c086f4c911d012f2eb70ca792aef0439503b31bc52026b82830870a94d472de30d61a6a0a9988c02b8462d9c47aa6baa6cd84da1eaf00edb77249b3c413",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.21.1-0.6.13-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/u1OEbNKx/sodium-fabric-0.6.13%2Bmc1.21.1.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.6.13+mc1.21.1.jar",
+      "size": 1297761,
+      "sha512": "13032e064c554fc8671573dadb07bc70e6ea2f68706c65c086c4feb1d2f664346a3414cbf9d1367b42b8d063a35e40f2f967ef9af31642e1f0093b852161fe91",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.24.2+mc1.21.1",
+      "url": "https://github.com/embeddedt/ModernFix/releases/download/5.24.0%2B1.21.1/modernfix-fabric-5.24.0+mc1.21.1.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.24.0+mc1.21.1.jar",
+      "size": 460234,
+      "sha512": "fafd10421f3c36413ea9beaecbc15e4db0c7bd9daa2fb7a36f9503e1d332f082291ac712e6d615cba0a599274c35570376de53106b92f9c101bf79feaa5d7e10",
+      "core": false
+    },
+    {
+      "title": "Noisium",
+      "version": "2.3.0+mc1.21-1.21.1",
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar",
+      "project_id": "KuNKN7d2",
+      "file_name": "noisium-fabric-2.3.0+mc1.21-1.21.1.jar",
+      "size": 216183,
+      "sha512": "606ba78cf7f30d99e417c96aa042f600c1b626ed9c783919496d139de650013f1434fcf93545782e3889660322837ce6e85530d9e1a5cc20f9ad161357ede43e",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.21.1-0.15.3-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/XQJtuOTA/lithium-fabric-0.15.3%2Bmc1.21.1.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-0.15.3+mc1.21.1.jar",
+      "size": 797398,
+      "sha512": "8c576d519121b0c2521101d2209eccd85d560b097fcb847aa54c51cd0d3f3947676f01c8d99913f514487c8e0972a1cf5f3da0c9ef0ec9bacdf2baeb4eb7d1a7",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "1.0.7",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/y4J2jK6V/moreculling-fabric-1.21.1-1.0.7.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-fabric-1.21.1-1.0.7.jar",
+      "size": 346926,
+      "sha512": "780abe790ff8b6ecaf22527a0be632147263c9729abf5db6aa4c50aabee76c00fa8516d92f204064b3bae44bdfc1b94ffb8c86201f36152dae8311c7173501d5",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "15.0.140+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/HpMb5wGb/cloth-config-15.0.140-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-15.0.140-fabric.jar",
+      "size": 1157166,
+      "sha512": "1b3f5db4fc1d481704053db9837d530919374bf7518d7cede607360f0348c04fc6347a3a72ccfef355559e1f4aef0b650cd58e5ee79c73b12ff0fc2746797a00",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "2.4.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/S2qthD5S/BadOptimizations-2.4.1-1.21.1.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-2.4.1-1.21.1.jar",
+      "size": 283566,
+      "sha512": "2b66428bd98bd5ec0e09f2ec6af801cefb7b9b99cc4f0993daeaffe8d0ccc5ee0c2a73e9f38d4f92540ead0181704d2c9e946837ec05cf710fc3b20fce3b0cac",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "7.0.3-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-7.0.3-fabric.jar",
+      "size": 123450,
+      "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.6.10+1.21.1-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/yHztKxR5/ImmediatelyFast-Fabric-1.6.10%2B1.21.1.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.6.10+1.21.1.jar",
+      "size": 342770,
+      "sha512": "7117aa1b27dd1d463707d4089aa52cc09619f32744bc33363b3515b705d9ce5039fd69190092d119552b73db30ad365dffc29f84f0af505d580cc5593d88e075",
+      "core": false
+    },
+    {
+      "title": "Better Biome Reblend",
+      "version": "1.5.2",
+      "url": "https://cdn.modrinth.com/data/Xh8hkQmD/versions/HZlLCOct/betterbiomeblend-1.5.2.jar",
+      "project_id": "Xh8hkQmD",
+      "file_name": "betterbiomeblend-1.5.2.jar",
+      "size": 275755,
+      "sha512": "dbd8caa967f2537a61e4a8d199e6a55f27418db521d8a11f1aa77e1dcc02ea340f5077b12c4053114db886fa3b0f8168e36231c22bde292d388952f34202391e",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/umue6GAJ/entityculling-fabric-1.10.1-mc1.21.1.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.21.1.jar",
+      "size": 1574328,
+      "sha512": "57c2db4458d64f47f28e0b753745ff0c62441372432f55454f4a626c3425b264663e0884edbb52e1f6b2545411425056707bd77cfeeac370b9a984f28c38c8c4",
+      "core": false
+    }
+  ],
+  "1.20.6": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.6-1.2.1-openxr/vivecraft-1.20.6-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.20.6-1.2.5-fabric.jar",
+      "size": 7477267,
+      "sha512": "4e4d46f94df56362ca8b300a140f78326ba7da7e63f58799715fa51669a4faddc77bc8d595bd77d0a797c47bf1b7793d7e6abdfb9141c3624aef70355e2a76e0",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.108.8",
+      "url": "https://github.com/FabricMC/fabric/releases/download/0.100.8%2B1.20.6/fabric-api-0.100.8+1.20.6.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.100.8+1.20.6.jar",
+      "size": 2249380,
+      "sha512": "414f19f903a093c39006e1919a81bea43c3b6728b88e358dc2611ab44b8087e25abc504c66926f245342fa2a245c07462ed62897f15d6c84006b7acf6214ca46",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.20.6-0.5.11",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/OwLQelEI/sodium-fabric-0.5.11%2Bmc1.20.6.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.5.11+mc1.20.6.jar",
+      "size": 990829,
+      "sha512": "c1f1f0ebb779126acde462dfd010ac142ecd1467bbc0efdb97cdf8d2d4f1ebc3d9c9eb22053757f2a98130012bb9467ed0af0737d984717825c5bf3d1cabbe54",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.18.0+mc1.20.6",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/dUdr6D7I/modernfix-fabric-5.18.0%2Bmc1.20.6.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.18.0+mc1.20.6.jar",
+      "size": 456037,
+      "sha512": "9ecafd3e46404d85abd63ada4730757f01b3fd7296927c47d28115ba4f32dbf5f9c57a528709cf42717531cfc7ab842ffa4f8688aa7979609122410bd0fdb415",
+      "core": false
+    },
+    {
+      "title": "Noisium",
+      "version": "2.3.0+mc1.20.5-1.20.6",
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/5LXPGdF1/noisium-fabric-2.3.0%2Bmc1.20.5-1.20.6.jar",
+      "project_id": "KuNKN7d2",
+      "file_name": "noisium-fabric-2.3.0+mc1.20.5-1.20.6.jar",
+      "size": 214905,
+      "sha512": "b9e6629589c4fecadc5acc9f0eea7afbfd3d4b3ba3a4e63f07cdb4005c8d19dd878ecaf6be5d5389745875fe064f4e24edb673f311c817fc62af190a488a1bd4",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.20.6-0.12.5",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/5a3sPIH2/lithium-fabric-mc1.20.6-0.12.5.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-mc1.20.6-0.12.5.jar",
+      "size": 684742,
+      "sha512": "bbb3869773db7a0f13db6d5ee68f94578b1f573816a92db45d34a4bca0967e228a5c0f683d36277bc801c6965eb3280606d9aaca7ed92e8567f9f894338e8936",
+      "core": false
+    },
+    {
+      "title": "More Culling",
+      "version": "0.25.0",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/yduz8IZo/moreculling-1.20.5-0.25.0.jar",
+      "project_id": "51shyZVL",
+      "file_name": "moreculling-1.20.5-0.25.0.jar",
+      "size": 256188,
+      "sha512": "4fc6b1209d373a1cb320d26c56e88b2faecb7ba2c691334612e47a785520ca499c04421a64c7dc9e5cb025548bda2bccc9796037a991f1d5e4fdf794f471c842",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "14.0.139+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/g0uTATyM/cloth-config-14.0.139-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-14.0.139-fabric.jar",
+      "size": 1157222,
+      "sha512": "edfd38319ed73a620a11a8d50a93f8ec8b30cd8cd02819f194589a7d6e7b8b3f6619056856f85de25e6de0d7202d4a8ad3e9c1deabbeb643d15d8610124a03b0",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/kmoVif7d/entityculling-fabric-1.10.1-mc1.20.6.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.20.6.jar",
+      "size": 1574515,
+      "sha512": "2926d47633f5b710f3cb28f8450522ee50e77a7487f6041fda7ed6f278365deb5f502f7e1ca48cd1c87da7e0955b1f32b7b00a3756b269f9d933d5b200c025a2",
+      "core": false
+    }
+  ],
+  "1.20.4": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.4-1.2.1-openxr/vivecraft-1.20.4-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.20.4-1.2.5-fabric.jar",
+      "size": 7494589,
+      "sha512": "23c99a06247c49df3c44c65771666f3c302ffe69362be005234b08993a00524e660d9d1d5686aff5e62caa8896008d8bc781d5ab59aca34703eda554b4a7c41c",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.97.3+1.20.4",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/BPX6fK06/fabric-api-0.97.3%2B1.20.4.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.97.3+1.20.4.jar",
+      "size": 2187523,
+      "sha512": "ea1e47672a1e0fef7fa3fd7f7b396b5a8fb2c46e6ce33dbc4cc2b8d320bc7b775a0de42a478302419c8063c47fbc18bb2ad7551772f54af8059132ac2cb4f108",
+      "core": true
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.20.4-0.5.8",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/4GyXKCLd/sodium-fabric-0.5.8%2Bmc1.20.4.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.5.8+mc1.20.4.jar",
+      "size": 949085,
+      "sha512": "bd00b956bde1205171e744a6a3780e835fb6928eb667fb2b56467818c979fb1e8c82561380a71a7dbfa1516cd4b6cf9087ca99f1ae066da6d65af2c828b8d554",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "13.0.138+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/2deYQULk/cloth-config-13.0.138-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-13.0.138-fabric.jar",
+      "size": 1154870,
+      "sha512": "3863fb95cc57526c6876cb60600f2e4282a5fa8d997d981e984da48f34be654cd0c5fc09e7d77079a393b2d7e3e48baabb756ad84ea58881b22ea771f43baa4a",
+      "core": false
+    },
+    {
+      "title": "Fabric Language Kotlin",
+      "version": "1.13.11+kotlin.2.3.21",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/2i87JpYj/fabric-language-kotlin-1.13.11%2Bkotlin.2.3.21.jar",
+      "project_id": "Ha28R6CL",
+      "file_name": "fabric-language-kotlin-1.13.11+kotlin.2.3.21.jar",
+      "size": 7813444,
+      "sha512": "fa5ed2613f7216999cc0c5ddc71906f082a32b52507d7160acbdcf0eb8de12993ba302e5afde6681d025008ecc66c7533fc0c21deb672ef681b2194fb9be4245",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.5.4+1.20.4-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/Us8JqrP9/ImmediatelyFast-Fabric-1.5.4%2B1.20.4.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.5.4+1.20.4.jar",
+      "size": 354883,
+      "sha512": "9efa25c2062ce24ef78716c8244f89a5d393ec9f937b165ffaec2aa8c9be664acbf7168e5739a237520c59c573861a39e374fe94c35321400039ba85be4ff2a5",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.17.0+mc1.20.4",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/CV2Vtn5m/modernfix-fabric-5.17.0%2Bmc1.20.4.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.17.0+mc1.20.4.jar",
+      "size": 458056,
+      "sha512": "8404bc285100746ac76467094b2b4feb132e046272780c4c8a6d4bd4336fad70073734438e9f37bf7e46ffa65dbf2f06ab10232b09c3911c08215dfcf71fca0e",
+      "core": false
+    },
+    {
+      "title": "Noisium",
+      "version": "2.3.0+mc1.20.2-1.20.4",
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/RmNpWBtf/noisium-fabric-2.3.0%2Bmc1.20.2-1.20.4.jar",
+      "project_id": "KuNKN7d2",
+      "file_name": "noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar",
+      "size": 214908,
+      "sha512": "249cf90051e808a224a22b6d45812831793368297c5873512a25a7e5f4b866c3d2a625b04f74ed8d9987b6171e7cca085ed8d7a100336f395cc037f1493e0e2b",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.20.4-0.12.1",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/nMhjKWVE/lithium-fabric-mc1.20.4-0.12.1.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-mc1.20.4-0.12.1.jar",
+      "size": 716022,
+      "sha512": "70bea154eaafb2e4b5cb755cdb12c55d50f9296ab4c2855399da548f72d6d24c0a9f77e3da2b2ea5f47fa91d1258df4d08c6c6f24a25da887ed71cea93502508",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/BMyAHFy2/entityculling-fabric-1.10.1-mc1.20.4.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.20.4.jar",
+      "size": 1575249,
+      "sha512": "b501d61653a699bef5c317e5543c3b834cea94387e3cb8db2e30f6bb801c97dbfe2c4c45a0016f475949a7938bb06f28126cb98224a593d6b84265e66f69f3a3",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "6.0.3-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/pguEMpy9/ferritecore-6.0.3-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-6.0.3-fabric.jar",
+      "size": 125100,
+      "sha512": "709ab6362dd1dcc432edd1e6c33aafba6f2d12be701bc14911107340f8ac2466779c4e57d8a303f0350c46478f23008e6eeca78e4eadedd0bdee63d4ae72ed9a",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.6",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/bRcuOnao/krypton-0.2.6.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.6.jar",
+      "size": 167163,
+      "sha512": "a3e4eadcd8074a0a68a1378c90824b58199bedbab2f7eaa3961db9b10b99215805dde4eb73be5ec3118f38fbb0beaa8a1b6f9de6966a741d32dbf181a44ae11b",
+      "core": false
+    }
+  ],
+  "1.20.1": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.20.1-1.2.1-openxr/vivecraft-1.20.1-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.20.1-1.2.5-fabric.jar",
+      "size": 7418410,
+      "sha512": "08d682745ab188e34c304a7bc80b22cb2a3bc3298bcbe1e636b91589db541e50ec9808437f28f630ef29a48026457ca52f5508ee8d5d23a702c8c343d7f6910e",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.92.11+1.20.1",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xhLT3C5f/fabric-api-0.92.11%2B1.20.1.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.92.11+1.20.1.jar",
+      "size": 2137144,
+      "sha512": "fb8d9d5c5ee387b12770fcef1cb4327f1575bd21606f1a268c9eff43fd3697cf0a3af55dd688cdc913f1423737f8905e13282eb69dd69f0995c32d6e620efb3f",
+      "core": true
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.20.1-0.11.4-fabric",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-mc1.20.1-0.11.4.jar",
+      "size": 691483,
+      "sha512": "31938b7e849609892ffa1710e41f2e163d11876f824452540658c4b53cd13c666dbdad8d200989461932bd9952814c5943e64252530c72bdd5d8641775151500",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "6.0.1",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/unerR5MN/ferritecore-6.0.1-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-6.0.1-fabric.jar",
+      "size": 125197,
+      "sha512": "9b7dc686bfa7937815d88c7bbc6908857cd6646b05e7a96ddbdcada328a385bd4ba056532cd1d7df9d2d7f4265fd48bd49ff683f217f6d4e817177b87f6bc457",
+      "core": false
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.20.1-0.5.13-fabric",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/OihdIimA/sodium-fabric-0.5.13%2Bmc1.20.1.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-0.5.13+mc1.20.1.jar",
+      "size": 971552,
+      "sha512": "81c64f9c2d3402dfa43ee54d8f5a054f5243bfb08984e3addcab9fe885073c79c43c1c8c41e8f30b625d26a656f82a8e5f370bbbbf222ff1c08f4b324edb7ea4",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "11.1.136+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/2xQdCMyG/cloth-config-11.1.136-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-11.1.136-fabric.jar",
+      "size": 1172214,
+      "sha512": "2da85c071c854223cc30c8e46794391b77e53f28ecdbbde59dc83b3dbbdfc74be9e68da9ed464e7f98b4361033899ba4f681ebff1f35edc2c60e599a59796f1c",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.3",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/jiDwS0W1/krypton-0.2.3.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.3.jar",
+      "size": 185895,
+      "sha512": "92b73a70737cfc1daebca211bd1525de7684b554be392714ee29cbd558f2a27a8bdda22accbe9176d6e531d74f9bf77798c28c3e8559c970f607422b6038bc9e",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.5.4+1.20.4-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/Us8JqrP9/ImmediatelyFast-Fabric-1.5.4%2B1.20.4.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.5.4+1.20.4.jar",
+      "size": 354883,
+      "sha512": "9efa25c2062ce24ef78716c8244f89a5d393ec9f937b165ffaec2aa8c9be664acbf7168e5739a237520c59c573861a39e374fe94c35321400039ba85be4ff2a5",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.24.0",
+      "url": "https://github.com/embeddedt/ModernFix/releases/download/5.24.0%2B1.20.1/modernfix-fabric-5.24.0+mc1.20.1.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.24.0+mc1.20.1.jar",
+      "size": 532457,
+      "sha512": "df37e61ef62a0b8e7146c32894c2e215c55074225f9f48e70f41584554403caf82bb4d9f625fdf9098dba3e06a10f9c937bede8dfee0cf77663827d99932f906",
+      "core": false
+    }
+  ],
+  "1.19.4": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.19.4-1.2.1-openxr/vivecraft-1.19.4-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.19.4-1.2.5-fabric.jar",
+      "size": 7418062,
+      "sha512": "435e0da75969b9be4aebb7477ffc3ec0e2ef2da55876de8e8d2c4ef727b7a8d3910a52fec4a9620fc58426d111833b5f32b48f7ca7937c9e04f23283b48e2d79",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.87.2",
+      "url": "https://github.com/FabricMC/fabric/releases/download/0.87.2%2B1.19.4/fabric-api-0.87.2+1.19.4.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.87.2+1.19.4.jar",
+      "size": 2055860,
+      "sha512": "d839c678699130db605ac580484b5193c302dfa1ed91014c138cb1354874cef0d16580c7c11bedece3cf8a027ddbb4755d4924f6045970a6af608ff0fed898eb",
+      "core": true
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.19.4-0.11.1",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/14hWYkog/lithium-fabric-mc1.19.4-0.11.1.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-mc1.19.4-0.11.1.jar",
+      "size": 639391,
+      "sha512": "f2bd271e30e5ed9f097d592db5e859208a1c6abe727dc51f83879b837c843b4f6453e99f1ca8d5225f896233ab8f7dbbb3300f10396d2a1cd2957937acfd1aa7",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "5.2.0-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/RbR7EG8T/ferritecore-5.2.0-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-5.2.0-fabric.jar",
+      "size": 124924,
+      "sha512": "56a4ac2ed002260ee451fa9d33169ddcd01473bf46eee97061666b13fa386cd23e15238a72729e55f32d81cce8ae049c80caabf1947ba998258282226289be0c",
+      "core": false
+    },
+    {
+      "title": "Smooth Boot (Fabric)",
+      "version": "1.7.0",
+      "url": "https://cdn.modrinth.com/data/FWumhS4T/versions/I9TkHxLI/smoothboot-fabric-1.19.4-1.7.0.jar",
+      "project_id": "FWumhS4T",
+      "file_name": "smoothboot-fabric-1.19.4-1.7.0.jar",
+      "size": 88648,
+      "sha512": "aee0a7769182590712520c774931fc69fd2c2ca4e1396a6d7f237fb9781ee2ce88d547f3460305a61ea6434f2938d62aed56ebad98a60d66e7a8c41b55934f85",
+      "core": false
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.19.4-0.4.10",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/b4hTi3mo/sodium-fabric-mc1.19.4-0.4.10%2Bbuild.24.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-mc1.19.4-0.4.10+build.24.jar",
+      "size": 711302,
+      "sha512": "61562626870aa4067657d2687d1fce80fb7d62af32fd68a22708e24ee5b84b39d16b26ccf4db8f53f2da42ba1916d6a5e11efc476cb5c2a8644207659fd5dfef",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "10.1.135+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/ZTMfeJij/cloth-config-10.1.135-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-10.1.135-fabric.jar",
+      "size": 1171035,
+      "sha512": "b9aed46cff0bb4f33b55632de2234efc223d406cb33f264fc52048965c3570ae03d2493c5a93f46efd3bcf8c13f1d9cb420ff567f6c768108ddacb60918efbe6",
+      "core": false
+    },
+    {
+      "title": "Starlight (Fabric)",
+      "version": "1.1.1+1.19",
+      "url": "https://cdn.modrinth.com/data/H8CaAYZC/versions/1.1.1%2B1.19/starlight-1.1.1%2Bfabric.ae22326.jar",
+      "project_id": "H8CaAYZC",
+      "file_name": "starlight-1.1.1+fabric.ae22326.jar",
+      "size": 127465,
+      "sha512": "68f81298c35eaaef9ad5999033b8caf886f3c583ae1edc25793bdd8c2cbf5dce6549aa8d969c55796bd8b0d411ea8df2cd0aaeb9f43adf0691776f97cebe1f9f",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.2",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Tncui9tU/krypton-0.2.2.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.2.jar",
+      "size": 185840,
+      "sha512": "556087c57bae6a06a9249b261d432939f9bdead8f22324f7ec38f6a30e3f7cc9da758c7178d470d6e05e9b4b5caed703547c5891e6a89b0d842c274e709667da",
+      "core": false
+    },
+    {
+      "title": "Better Biome Blend",
+      "version": "1.19.4-1.4.0",
+      "url": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/MhBi7CNT/betterbiomeblend-1.19.4-1.4.0.jar",
+      "project_id": "Rs6c7WyL",
+      "file_name": "betterbiomeblend-1.19.4-1.4.0.jar",
+      "size": 127173,
+      "sha512": "35ab69631131e1f287936f20da53ae28be9dba5641d95a2542dee1f9841239da44f3132b24366a37de235b8b6b238c53594604249db68ed1ddd9625c5e643eb8",
+      "core": false
+    },
+    {
+      "title": "Fabric Language Kotlin",
+      "version": "1.13.11+kotlin.2.3.21",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/2i87JpYj/fabric-language-kotlin-1.13.11%2Bkotlin.2.3.21.jar",
+      "project_id": "Ha28R6CL",
+      "file_name": "fabric-language-kotlin-1.13.11+kotlin.2.3.21.jar",
+      "size": 7813444,
+      "sha512": "fa5ed2613f7216999cc0c5ddc71906f082a32b52507d7160acbdcf0eb8de12993ba302e5afde6681d025008ecc66c7533fc0c21deb672ef681b2194fb9be4245",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.2.11+1.19.4-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/ezKTj0NE/ImmediatelyFast-Fabric-1.2.11%2B1.19.4.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.2.11+1.19.4.jar",
+      "size": 370128,
+      "sha512": "c7b3443406357bad283d2214f4f99ff8760a60c60c228b2e40acc33e37409be87c3e7eebd4d33f460dd2697a25188361f8869a96e5cb2d34422a6107248d2e85",
+      "core": false
+    },
+    {
+      "title": "Noxesium",
+      "version": "0.1.8",
+      "url": "https://cdn.modrinth.com/data/Kw7Sm3Xf/versions/5QKzTtlI/noxesium-0.1.8.jar",
+      "project_id": "Kw7Sm3Xf",
+      "file_name": "noxesium-0.1.8.jar",
+      "size": 95802,
+      "sha512": "6bd5a0c563d9f521e7c16151efd3a470a276a64986660d93db480d91fd5bb1c8c94dc0ae6474a95f840df59e8e1da502adfa7fcba92b7063edb13db05439c7cf",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.7.2+mc1.19.4",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/LXlsO4Vo/modernfix-fabric-5.7.2%2Bmc1.19.4.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.7.2+mc1.19.4.jar",
+      "size": 513020,
+      "sha512": "94877c4253224855753650e198df5cec908e4d07ae8f678982fa0a51a421d8f5659c2d505320a6af079da890bddca4f17d519484411bba877ca67fe545ec58b8",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.10.1",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/6mDhobgd/entityculling-fabric-1.10.1-mc1.19.4.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.10.1-mc1.19.4.jar",
+      "size": 1575871,
+      "sha512": "fd40094a4e89ba8329d5611ecb98aad86171f322925d674845fc0836f75d4ab4bb86b97cdf8647cfeac39fb43065955628d3cf6a4722eadbabed8004e53abe2d",
+      "core": false
+    }
+  ],
+  "1.19.2": [
+    {
+      "title": "Vivecraft",
+      "version": "1.2.5",
+      "url": "https://github.com/QuestCraftPlusPlus/VivecraftMod/releases/download/1.19.2-1.2.1-openxr/vivecraft-1.19.2-1.2.5-fabric.jar",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-1.19.2-1.2.5-fabric.jar",
+      "size": 8178033,
+      "sha512": "7c5bb5e04e323027ce5ee62f4ae3dd26312f3bbc90cd9b5d4e75e60382c44965fc9b38ec37749a450cd34138a737b35094ffdb525bdf73d1e6025cbe88f31d67",
+      "core": true
+    },
+    {
+      "title": "Fabric API",
+      "version": "0.77.0",
+      "url": "https://github.com/FabricMC/fabric/releases/download/0.77.0%2B1.19.2/fabric-api-0.77.0+1.19.2.jar",
+      "project_id": "P7dR8mSH",
+      "file_name": "fabric-api-0.77.0+1.19.2.jar",
+      "size": 1892953,
+      "sha512": "1b8f180fe24a971b1a28758f1fa2cb4afa7f52d8bac6c9e68e6dcf0c4fc6cf2024becb1dabfa17e5a24b7c47aecd945af3531d1b3c72319d986011f1d0067338",
+      "core": true
+    },
+    {
+      "title": "LazyDFU",
+      "version": "0.1.3",
+      "url": "https://cdn.modrinth.com/data/hvFnDODi/versions/0.1.3/lazydfu-0.1.3.jar",
+      "project_id": "hvFnDODi",
+      "file_name": "lazydfu-0.1.3.jar",
+      "size": 14531,
+      "sha512": "dc3766352c645f6da92b13000dffa80584ee58093c925c2154eb3c125a2b2f9a3af298202e2658b039c6ee41e81ca9a2e9d4b942561f7085239dd4421e0cce0a",
+      "core": false
+    },
+    {
+      "title": "Lithium",
+      "version": "mc1.19.2-0.11.1",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/m6sVgAi6/lithium-fabric-mc1.19.2-0.11.1.jar",
+      "project_id": "gvQqBUqZ",
+      "file_name": "lithium-fabric-mc1.19.2-0.11.1.jar",
+      "size": 639001,
+      "sha512": "64646e098839d6c5caa47bbc4ece187986567273b1adcb87d2a85bcaa084859b6cc5484ecced545a583fe1e693f69f0184857f0f0074e64c2da436668d34e3b7",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "5.0.3-fabric",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/kwjHqfz7/ferritecore-5.0.3-fabric.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-5.0.3-fabric.jar",
+      "size": 119275,
+      "sha512": "efbea36712322c71aee547ebc71b3644947e40bfa01d721fce5d5ba2db4aa6867e6a76f43d46e33ae8a2672f300bfc5b96510e164b1dd09cfae9cba0a195252d",
+      "core": false
+    },
+    {
+      "title": "Smooth Boot",
+      "version": "1.7.1",
+      "url": "https://cdn.modrinth.com/data/FWumhS4T/versions/1.19-1.7.1/smoothboot-fabric-1.19-1.7.1.jar",
+      "project_id": "gk3B4zrk",
+      "file_name": "smoothboot-fabric-1.19-1.7.1.jar",
+      "size": 88634,
+      "sha512": "dfe62d6ae465baa6b60249f271508bb97e5f07f663c018658dfb940f99e7fce5fa9f5b6c15e555db34b02f8db9d8e6350cb120e10469ff809480173fb8b0da49",
+      "core": false
+    },
+    {
+      "title": "Sodium",
+      "version": "mc1.19.2-0.4.4",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/rAfhHfow/sodium-fabric-mc1.19.2-0.4.4%2Bbuild.18.jar",
+      "project_id": "AANobbMI",
+      "file_name": "sodium-fabric-mc1.19.2-0.4.4+build.18.jar",
+      "size": 1372575,
+      "sha512": "8fbe5ada5c45efd56596bcf0c5d93d7a7264f60263289626e9d2b0ba3b3ccc914af2d9f856596a724df675804e9766a3d890d1731957fe960c58a45f0533b34e",
+      "core": false
+    },
+    {
+      "title": "Cloth Config API",
+      "version": "8.3.134+fabric",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/ZpV0fKbO/cloth-config-8.3.134-fabric.jar",
+      "project_id": "9s6osm5g",
+      "file_name": "cloth-config-8.3.134-fabric.jar",
+      "size": 1166482,
+      "sha512": "b28c5c603d5dcdce298cd670fc58bd8a589f6407b7d650aac0831991b661f06ea235f3f0190e50f38eef3037ae1c906c285b8a1ccef86e424cb18df163b3c20a",
+      "core": false
+    },
+    {
+      "title": "Starlight (Fabric)",
+      "version": "1.1.1+1.19",
+      "url": "https://cdn.modrinth.com/data/H8CaAYZC/versions/1.1.1%2B1.19/starlight-1.1.1%2Bfabric.ae22326.jar",
+      "project_id": "H8CaAYZC",
+      "file_name": "starlight-1.1.1+fabric.ae22326.jar",
+      "size": 127465,
+      "sha512": "68f81298c35eaaef9ad5999033b8caf886f3c583ae1edc25793bdd8c2cbf5dce6549aa8d969c55796bd8b0d411ea8df2cd0aaeb9f43adf0691776f97cebe1f9f",
+      "core": false
+    },
+    {
+      "title": "Krypton",
+      "version": "0.2.1",
+      "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/0.2.1/krypton-0.2.1.jar",
+      "project_id": "fQEb0iXm",
+      "file_name": "krypton-0.2.1.jar",
+      "size": 175000,
+      "sha512": "4dec2caf697fd5152f38b8ec774e32f83c2148c9f9ac06afb129fa434f24384751628e7ab700f783aec54a1cf50e650f32c6391fc8d4585f5789bc55e5e91d91",
+      "core": false
+    },
+    {
+      "title": "Better Biome Blend",
+      "version": "1.19.2-1.4.0",
+      "url": "https://cdn.modrinth.com/data/Rs6c7WyL/versions/TZiGJkbd/betterbiomeblend-1.19.2-1.4.0.jar",
+      "project_id": "Rs6c7WyL",
+      "file_name": "betterbiomeblend-1.19.2-1.4.0.jar",
+      "size": 136306,
+      "sha512": "e38c6f1b18cf0dec4f757102f3e95a88f226f1ab00d8130e1bfe7d96b2057ba21c48e3f511be4019d775386bb43b0cf7b8b10ed1a63e219a7a9af8276410fa1f",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.4.0+1.19.2-fabric",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/gPV1o5PO/ImmediatelyFast-Fabric-1.4.0%2B1.19.2.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Fabric-1.4.0+1.19.2.jar",
+      "size": 390584,
+      "sha512": "ab5e8ad4bbf1d42886184e38c6397bfe58ec7d15ad98e52f215bde8f6f9213980df9bd892b07482f04abba9c8fdd66a47372353430812b19a1ff1011e6bbfed8",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.18.1+mc1.19.2",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/e9jrKKyY/modernfix-fabric-5.18.1%2Bmc1.19.2.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-fabric-5.18.1+mc1.19.2.jar",
+      "size": 649543,
+      "sha512": "76eb06ce95b90b4c0fa05d50c1956d0b0ab55a02d8cca6baa5c056c0ee906cbe82f2253b73bbd5b99dc331b9fb1e5f2d870c9cfd070992244bc5b23a2944afd9",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.6.1-mc1.19.2",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/twdGLDHv/entityculling-fabric-1.6.1-mc1.19.2.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-fabric-1.6.1-mc1.19.2.jar",
+      "size": 57471,
+      "sha512": "e8e276798e468c73a607be7ac872e3b20686d0c822e0b2a61d33c01c124de14ba211a7ea94e66897b1773f435ad503eb4b9949212ea7e4f71c6f04fd778be420",
+      "core": false
+    }
+  ],
+  "1.21.11-forge": [
+    {
+      "title": "Vivecraft",
+      "version": "1.21.11-1.3.15",
+      "url": "",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-forge-1.21.11.jar",
+      "size": 6866872,
+      "sha512": "384783aa1556fa43a7ba837b9cc18af99fff04f1e307a7ef5f9ff9da186b473e4e0f9098c567882f0bbbb14b125fdee4bb9518e336a03d07a9316d71c47bc86a",
+      "core": true
+    },
+    {
+      "title": "Clumps",
+      "version": "29.0.0.1",
+      "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/oyuxjkbY/Clumps-forge-1.21.11-29.0.0.1.jar",
+      "project_id": "Wnxd13zP",
+      "file_name": "Clumps-forge-1.21.11-29.0.0.1.jar",
+      "size": 18852,
+      "sha512": "ccb8c6dc894d5c7dfa7ccea7fdc37f905f96ae7a5fb8f7f3fc541197af91a1b70421babe15f2b7d0c2b7a26ffef308512c6e1f5f4038d3f252a38c800a262ccf",
+      "core": false
+    },
+    {
+      "title": "Krypton Reno",
+      "version": "26.2.1-1.21.11",
+      "url": "https://cdn.modrinth.com/data/JkxWVYwU/versions/7Y1IBVoO/Krypton%20Reno-forge-1.21.11-26.2.1-1.21.11.jar",
+      "project_id": "JkxWVYwU",
+      "file_name": "Krypton Reno-forge-1.21.11-26.2.1-1.21.11.jar",
+      "size": 1847507,
+      "sha512": "4bfcdb13018dbb1ee71bbb2a56a4b1ce519ce0fc3f5cdb0872df1aef64518e0316c2d6371f513f230652172dc63c346781e53c75f19921d719d905a9ea286736",
+      "core": false
+    },
+    {
+      "title": "Sound Culling",
+      "version": "2.1.0",
+      "url": "https://cdn.modrinth.com/data/sFgqI5oP/versions/tOnse8nh/soundculling-2.1.0.jar",
+      "project_id": "sFgqI5oP",
+      "file_name": "soundculling-2.1.0.jar",
+      "size": 79413,
+      "sha512": "9f65fed936051659b9211d5658258a2cec2c6c91737cafe9ec23692fc053aa53d066521ce5fe78b295ed9239884b695aac405f946e0ac3608e2ed56c0ee2187d",
+      "core": false
+    }
+  ],
+  "1.20.1-forge": [
+    {
+      "title": "Vivecraft",
+      "version": "1.20.1-1.2.5",
+      "url": "",
+      "project_id": "wGoQDPN5",
+      "file_name": "vivecraft-forge-1.20.1.jar",
+      "size": 6214282,
+      "sha512": "207c8c28934473e9ccb1061f952d2942ee7948dad8f87aa695a13d977e41974c0547adb89e67165189a797e4cea8ae6bf6df3fa1fb48fafbc150169e678c0a36",
+      "core": true
+    },
+    {
+      "title": "Embeddium",
+      "version": "0.3.31+mc1.20.1",
+      "url": "https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar",
+      "project_id": "sk9rgfiA",
+      "file_name": "embeddium-0.3.31+mc1.20.1.jar",
+      "size": 1320675,
+      "sha512": "ffbf2da4685260a4d5c14c621708bd20722563f084f042d3dfb0a7b87f048e39299648c854a93939129da0d23a15a91ec628560d601e76074b08e275f6e132e9",
+      "core": false
+    },
+    {
+      "title": "Radium",
+      "version": "0.12.4",
+      "url": "https://cdn.modrinth.com/data/2gvRmQXx/versions/n947JjJH/radium-mc1.20.1-0.12.4%2Bgit.26c9d8e.jar",
+      "project_id": "2gvRmQXx",
+      "file_name": "radium-mc1.20.1-0.12.4+git.26c9d8e.jar",
+      "size": 713454,
+      "sha512": "7b59c491d72801257c740626faab8c14ed580db28493c474147341531bca3de5ea822d4042d3786ae619449b6f6ffc1001a1cdc1b9276ec900e57ab17dd8989a",
+      "core": false
+    },
+    {
+      "title": "ModernFix",
+      "version": "5.29.2+mc1.20.1",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/GFNpglP1/modernfix-forge-5.29.2%2Bmc1.20.1.jar",
+      "project_id": "nmDcB62a",
+      "file_name": "modernfix-forge-5.29.2+mc1.20.1.jar",
+      "size": 1047386,
+      "sha512": "941ace08fecf4d2a9405baf4d9194c4f6f648a5256fd01cec4c3334d2f66065410ed2251057b0e3fb0704c43d56f6498abd098efd3cb23cd7ada3a8e6ed912ba",
+      "core": false
+    },
+    {
+      "title": "FerriteCore",
+      "version": "6.0.1",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar",
+      "project_id": "uXXizFIs",
+      "file_name": "ferritecore-6.0.1-forge.jar",
+      "size": 123034,
+      "sha512": "a1960a7c03dc32d4ccaccaf28afdd9b078758bbd62d15a91d4039a83fa9397a098e89b69591f6bd5190254d9ee97e502504154b9aec764adb8c65f000b75ba2c",
+      "core": false
+    },
+    {
+      "title": "Entity Culling",
+      "version": "1.12.3",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar",
+      "project_id": "NNAgCjsB",
+      "file_name": "entityculling-forge-1.12.3-mc1.20.1.jar",
+      "size": 1532642,
+      "sha512": "064a3b6f7bc625fe3dfe467eae4533cc7c53df4eacba53d81d945881900d906d1491875038cd1971806295d4150e0f44cfb70c7d982f3a86cb744771c0839ac3",
+      "core": false
+    },
+    {
+      "title": "ImmediatelyFast",
+      "version": "1.5.7+1.20.4-forge",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/DUaCWd0j/ImmediatelyFast-Forge-1.5.7%2B1.20.4.jar",
+      "project_id": "5ZwdcRci",
+      "file_name": "ImmediatelyFast-Forge-1.5.7+1.20.4.jar",
+      "size": 530940,
+      "sha512": "4b6a0d8c67f21b9e24cb2dfb62ce61b94630f6f435f717f0d7f5d2c17166fd4c7b080943a7fc0171537922baf62cd43717917162bca36db5d3bf9eaa624a85d2",
+      "core": false
+    },
+    {
+      "title": "BadOptimizations",
+      "version": "3.0.1",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/o0bSalN4/BadOptimizations-3.0.1-1.20.1.jar",
+      "project_id": "g96Z4WVZ",
+      "file_name": "BadOptimizations-3.0.1-1.20.1.jar",
+      "size": 444649,
+      "sha512": "cd95bc7ec81455790d2e288d7f29c03e21d92d1646467cd4375653a175e3e8ae5144a9884f39784c8ce6bcb7ba07704edf2f8ca4dec7a1ea2e71f945b7f4fe3a",
+      "core": false
+    },
+    {
+      "title": "Clumps",
+      "version": "12.0.0.4",
+      "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar",
+      "project_id": "Wnxd13zP",
+      "file_name": "Clumps-forge-1.20.1-12.0.0.4.jar",
+      "size": 20300,
+      "sha512": "ffd8ff2438e9f9d260d3926ccdd0cccc4772c6f99f29715690aed4f6e97a76035f3aeaa78168e2a458bc4cccf521e97ebdb6e0b61c819facb04af9ebb3638383",
+      "core": false
+    },
+    {
+      "title": "Krypton Reno",
+      "version": "26.1.1-1.20.1",
+      "url": "https://cdn.modrinth.com/data/JkxWVYwU/versions/sEH8i7QQ/Krypton%20Reno-forge-1.20.1-26.1.1-1.20.1.jar",
+      "project_id": "JkxWVYwU",
+      "file_name": "Krypton Reno-forge-1.20.1-26.1.1-1.20.1.jar",
+      "size": 1793920,
+      "sha512": "54c4f735dd1bb743bdf740599e89bcf6c8e6fbbd5499bf7ee8a56a2d80250b41cf2bd6efddcf58f5fbf3d40e1dce04c7f9dceca3ff02fa5cae9eae25ebb27929",
+      "core": false
+    }
+  ]
+}

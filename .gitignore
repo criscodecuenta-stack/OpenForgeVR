@@ -1,0 +1,10 @@
+# Los forks se descargan con scripts/fetch-sources.sh
+/Pojlib/
+/Vivecraft/
+/Vivecraft-1.20.1/
+/out/
+# Claves de firma: nunca aquí
+*.jks
+*.keystore
+password
+/launcher/gen/android/.kotlin/

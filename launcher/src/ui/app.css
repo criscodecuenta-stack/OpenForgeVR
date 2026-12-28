@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: LGPL-3.0-only */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans", Roboto, system-ui, sans-serif;
+  --color-base: #17191d;
+  --color-panel: #1f2227;
+  --color-raised: #2a2e35;
+  --color-line: #3a3f48;
+  --color-ink: #eceef1;
+  --color-muted: #a5acb8;
+  --color-ember: #f28c38;
+  --color-bad: #ff8a80;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+  body {
+    background: var(--color-base);
+    color: var(--color-ink);
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+  }
+}
+
+/* Botones altos: en las Quest se apunta con el mando. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-raised px-4 font-medium enabled:cursor-pointer enabled:hover:bg-line disabled:opacity-45;
+}
+@utility btn-main {
+  @apply bg-ember text-[#17191d] enabled:hover:bg-ember/85;
+}
+@utility field {
+  @apply min-h-11 w-full rounded-lg border border-line bg-base px-3 text-ink select-text placeholder:text-muted;
+}
+@utility select-field {
+  @apply field appearance-none bg-no-repeat pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a5acb8' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+}
+@utility slider {
+  @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
+  &::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-line);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: -0.625rem;
+    border-radius: 50%;
+    background: var(--color-ember);
+  }
+}

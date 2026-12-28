@@ -1,0 +1,4 @@
+# carpeta | repositorio | rama | commit de partida | parche con nuestros cambios
+Pojlib|https://github.com/QuestCraftPlusPlus/Pojlib|QuestCraft-6.0.1|0e22a02a43e6705cbefa56ca00951db774ff116a|pojlib.patch
+Vivecraft|https://github.com/QuestCraftPlusPlus/VivecraftMod|OpenXR-1.21.11|4ca90c687ea9765089ff6af75f502d9260610add|vivecraft-1.21.11.patch
+Vivecraft-1.20.1|https://github.com/QuestCraftPlusPlus/VivecraftMod|OpenXR-1.20|38d5f2a280703821d77a1efd4b1146cf2dc86ed8|vivecraft-1.20.1.patch

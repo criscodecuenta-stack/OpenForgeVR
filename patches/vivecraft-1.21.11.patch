@@ -1,0 +1,17 @@
+diff --git a/forge/build.gradle b/forge/build.gradle
+index b063c657..1fe2d6ab 100644
+--- a/forge/build.gradle
++++ b/forge/build.gradle
+@@ -82,10 +82,8 @@ dependencies {
+     forgeRuntimeLibrary("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-windows")
+ 
+     // shadow the natives
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-linux") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-macos") { transitive = false }
+-    bundle("org.lwjgl:lwjgl-openvr:${rootProject.lwjgl_version}:natives-windows") { transitive = false }
++    // OpenForge VR: no OpenVR here. Pojlib's LWJGL already has that package, and Forge
++    // refuses to start when two modules contain the same one.
+ 
+     bundle("QuestCraftPlusPlus:lwjgl3:${rootProject.lwjgl_version}:lwjgl-openxr-${rootProject.lwjgl_version}") { transitive = false }
+     bundle("org.lwjgl:lwjgl-openxr:${rootProject.lwjgl_version}:natives-linux") { transitive = false }

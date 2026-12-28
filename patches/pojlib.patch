@@ -1,0 +1,1559 @@
+diff --git a/build.gradle b/build.gradle
+index 76916f8..32ea7bd 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -1,15 +1,16 @@
+ plugins {
+-    id("com.android.library") version("7.4.2")
++    id("com.android.library") version("8.7.3")
+ }
+ 
+ android {
++    namespace = "pojlib.android"
+     ndkVersion = "26.1.10909125"
+-    compileSdkVersion = "android-34"
++    compileSdk 35
+     defaultConfig {
+-        minSdk 29
++        minSdk 33
+         multiDexEnabled true
+         ndk.stl = "c++_shared"
+-        targetSdk 34
++        consumerProguardFiles 'consumer-rules.pro'
+     }
+ 
+     buildTypes {
+@@ -27,7 +28,9 @@ android {
+         }
+     }
+ 
+-    buildToolsVersion = "30.0.3"
++    buildFeatures {
++        aidl true
++    }
+ }
+ 
+ build {
+@@ -52,5 +55,7 @@ dependencies {
+     implementation("androidx.core:core:1.13.1")
+     implementation("com.microsoft.azure:msal4j:1.17.2")
+     implementation("com.github.Mathias-Boulay:android_gamepad_remapper:2.0.3")
+-    implementation("blank:unity-classes")
+ }
++
++// Va dentro de los assets.
++preBuild.dependsOn(":forge_launcher:jar")
+diff --git a/consumer-rules.pro b/consumer-rules.pro
+new file mode 100644
+index 0000000..fb39168
+--- /dev/null
++++ b/consumer-rules.pro
+@@ -0,0 +1,11 @@
++# JNI (Rust, código nativo de Pojlib y JSON con Gson) busca estas clases por su nombre.
++-keep class pojlib.** { *; }
++-keep class org.lwjgl.glfw.** { *; }
++-keep class com.oracle.dalvik.** { *; }
++-dontwarn org.slf4j.**
++-dontwarn com.google.errorprone.annotations.**
++# msal4j (login de Pojlib, que OpenForge VR no usa) menciona clases que solo hay en escritorio.
++-dontwarn com.sun.net.httpserver.**
++-dontwarn java.awt.Desktop
++-dontwarn java.awt.Desktop$Action
++-dontwarn lombok.NonNull
+diff --git a/forge_launcher/build.gradle b/forge_launcher/build.gradle
+new file mode 100644
+index 0000000..9b01d7e
+--- /dev/null
++++ b/forge_launcher/build.gradle
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++plugins {
++    id 'java'
++}
++
++tasks.withType(JavaCompile).configureEach {
++    options.release = 17
++}
++
++jar {
++    archiveFileName = "forge-launcher.jar"
++    destinationDirectory = file("../src/main/assets/hacks/")
++    preserveFileTimestamps = false
++    reproducibleFileOrder = true
++}
+diff --git a/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java b/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java
+new file mode 100644
+index 0000000..b6893e1
+--- /dev/null
++++ b/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java
+@@ -0,0 +1,160 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package org.openforgevr.forge;
++
++import java.io.File;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.OutputStream;
++import java.io.PrintStream;
++import java.lang.reflect.InvocationTargetException;
++import java.lang.reflect.Method;
++import java.net.URL;
++import java.net.URLClassLoader;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.security.DigestInputStream;
++import java.security.MessageDigest;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.jar.JarFile;
++
++/**
++ * Abre Forge. La primera vez ejecuta antes los pasos de su instalador (renombrar y
++ * parchear Minecraft): son programas Java, y Android no deja lanzar otro proceso.
++ *
++ * El launcher escribe los pasos en el archivo de {@code openforge.forge.steps}, una
++ * orden por línea: {@code step}, {@code cp=}, {@code arg=}, {@code out=} (seguido de su
++ * {@code sha1=}, si se conoce), y al final {@code classpath=}, {@code main=} y {@code game=}.
++ */
++public final class ForgeLauncher {
++    private static final class Step {
++        final List<Path> classpath = new ArrayList<>();
++        final List<String> args = new ArrayList<>();
++        final Map<Path, String> outputs = new LinkedHashMap<>();
++        Path lastOutput;
++
++        /** Los resultados existen y, si se conoce su hash, coincide. */
++        boolean valid() throws Exception {
++            for (Map.Entry<Path, String> output : outputs.entrySet()) {
++                if (!Files.exists(output.getKey())) return false;
++                String expected = output.getValue();
++                if (expected != null && !sha1(output.getKey()).equalsIgnoreCase(expected)) return false;
++            }
++            return true;
++        }
++
++        /** Sin hash no se sabe si un resultado se quedó a medias: hay que repetir el paso. */
++        boolean canSkip() throws Exception {
++            return !outputs.containsValue(null) && valid();
++        }
++    }
++
++    private ForgeLauncher() {}
++
++    public static void main(String[] args) throws Throwable {
++        List<Step> steps = new ArrayList<>();
++        List<Path> classpath = new ArrayList<>();
++        List<String> gameArgs = new ArrayList<>();
++        String mainClass = null;
++        for (String line : Files.readAllLines(Path.of(System.getProperty("openforge.forge.steps")))) {
++            if (line.isEmpty()) continue;
++            int equals = line.indexOf('=');
++            String key = equals < 0 ? line : line.substring(0, equals);
++            String value = line.substring(equals + 1);
++            Step step = steps.isEmpty() ? null : steps.get(steps.size() - 1);
++            switch (key) {
++                case "step" -> steps.add(new Step());
++                case "cp" -> step.classpath.add(Path.of(value));
++                case "arg" -> step.args.add(value);
++                case "out" -> {
++                    step.lastOutput = Path.of(value);
++                    step.outputs.put(step.lastOutput, null);
++                }
++                case "sha1" -> step.outputs.put(step.lastOutput, value);
++                case "classpath" -> classpath.add(Path.of(value));
++                case "main" -> mainClass = value;
++                case "game" -> gameArgs.add(value);
++                default -> throw new IOException("orden desconocida: " + key);
++            }
++        }
++        // El último paso siempre tiene hash: si está bien, los anteriores acabaron.
++        boolean ready = true;
++        for (Step step : steps) ready = ready && step.valid();
++        if (!ready) {
++            for (int i = 0; i < steps.size(); i++) {
++                System.out.println("[OpenForge] Preparando Forge: paso " + (i + 1) + " de " + steps.size());
++                if (!steps.get(i).canSkip()) run(steps.get(i));
++            }
++        }
++        for (Path jar : classpath) addToClasspath(jar);
++        gameArgs.addAll(Arrays.asList(args));
++        invoke(Class.forName(mainClass), gameArgs);
++    }
++
++    /**
++     * Java olvida los archivos del classpath que no existen al arrancar, y el Minecraft
++     * parcheado se crea después. Este método interno es el que usan los agentes de Java;
++     * lo abre el {@code --add-opens} que pone el launcher.
++     */
++    private static void addToClasspath(Path jar) throws ReflectiveOperationException {
++        ClassLoader loader = ClassLoader.getSystemClassLoader();
++        Method append = loader.getClass()
++                .getDeclaredMethod("appendToClassPathForInstrumentation", String.class);
++        append.setAccessible(true);
++        append.invoke(loader, jar.toString());
++        System.setProperty("java.class.path",
++                System.getProperty("java.class.path") + File.pathSeparator + jar);
++    }
++
++    private static void run(Step step) throws Throwable {
++        for (Path output : step.outputs.keySet()) {
++            Files.createDirectories(output.getParent());
++            Files.deleteIfExists(output);
++        }
++        URL[] urls = new URL[step.classpath.size()];
++        for (int i = 0; i < urls.length; i++) urls[i] = step.classpath.get(i).toUri().toURL();
++        File jar = step.classpath.get(0).toFile();
++        String mainClass;
++        try (JarFile file = new JarFile(jar)) {
++            mainClass = file.getManifest().getMainAttributes().getValue("Main-Class");
++        }
++        // Aparte de Minecraft: cada paso usa sus propias versiones de las librerías.
++        Thread thread = Thread.currentThread();
++        ClassLoader previous = thread.getContextClassLoader();
++        // Escriben decenas de miles de líneas que llenarían el log; los errores sí se ven.
++        PrintStream out = System.out;
++        System.setOut(new PrintStream(OutputStream.nullOutputStream()));
++        try (URLClassLoader loader = new URLClassLoader(urls, ClassLoader.getPlatformClassLoader())) {
++            thread.setContextClassLoader(loader);
++            invoke(Class.forName(mainClass, true, loader), step.args);
++        } finally {
++            System.setOut(out);
++            thread.setContextClassLoader(previous);
++        }
++        if (!step.valid()) {
++            for (Path output : step.outputs.keySet()) Files.deleteIfExists(output);
++            throw new IOException("Forge no se ha preparado bien: " + step.lastOutput.getFileName());
++        }
++    }
++
++    private static void invoke(Class<?> type, List<String> args) throws Throwable {
++        try {
++            type.getMethod("main", String[].class).invoke(null, (Object) args.toArray(new String[0]));
++        } catch (InvocationTargetException e) {
++            throw e.getCause();
++        }
++    }
++
++    private static String sha1(Path path) throws Exception {
++        MessageDigest digest = MessageDigest.getInstance("SHA-1");
++        try (InputStream in = new DigestInputStream(Files.newInputStream(path), digest)) {
++            in.transferTo(OutputStream.nullOutputStream());
++        }
++        StringBuilder hex = new StringBuilder();
++        for (byte b : digest.digest()) hex.append(String.format("%02x", b));
++        return hex.toString();
++    }
++}
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+index be996da..d074060 100644
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,6 +1,6 @@
+ #Tue Jun 04 16:34:57 EDT 2024
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-bin.zip
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+diff --git a/gradlew b/gradlew
+old mode 100644
+new mode 100755
+diff --git a/settings.gradle b/settings.gradle
+index 6cddf23..c24969f 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -22,13 +22,10 @@ dependencyResolutionManagement {
+         maven {
+             url = uri("https://jitpack.io")
+         }
+-        flatDir {
+-            dirs("libs")
+-            dirs("wrapper/unityLibrary/libs")
+-        }
+     }
+ }
+ 
+ rootProject.name = "Pojlib"
+ include ":jre_lwjgl3glfw"
++include ":forge_launcher"
+ 
+diff --git a/src/main/AndroidManifest.xml b/src/main/AndroidManifest.xml
+index 48eed87..906ae0e 100644
+--- a/src/main/AndroidManifest.xml
++++ b/src/main/AndroidManifest.xml
+@@ -1,5 +1,50 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+-    package="pojlib.android">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++    <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+-    <application android:allowNativeHeapPointerTagging="false"/>
+-</manifest>
+\ No newline at end of file
++    <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
++    <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
++
++    <!-- Para que la app se actualice a sí misma (pojlib.game.AppUpdater). -->
++    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
++    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
++
++    <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
++
++    <queries>
++        <provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" />
++        <intent>
++            <action android:name="org.khronos.openxr.OpenXRRuntimeService" />
++        </intent>
++        <intent>
++            <action android:name="org.khronos.openxr.OpenXRApiLayerService" />
++        </intent>
++    </queries>
++
++    <application android:allowNativeHeapPointerTagging="false">
++        <meta-data android:name="com.oculus.supportedDevices" android:value="quest2|questpro|quest3|quest3s" />
++
++        <service
++            android:name="pojlib.game.GameService"
++            android:exported="false"
++            android:process=":game" />
++
++        <!-- La categoría VR hace que Horizon OS la abra inmersiva y no como panel 2D. -->
++        <activity
++            android:name="pojlib.GameActivity"
++            android:configChanges="density|keyboard|keyboardHidden|layoutDirection|locale|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
++            android:excludeFromRecents="true"
++            android:exported="false"
++            android:launchMode="singleTask"
++            android:process=":game"
++            android:screenOrientation="landscape"
++            android:taskAffinity="${applicationId}.game"
++            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
++            <meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="com.oculus.intent.category.VR" />
++                <category android:name="org.khronos.openxr.intent.category.IMMERSIVE_HMD" />
++            </intent-filter>
++        </activity>
++    </application>
++</manifest>
+diff --git a/src/main/aidl/pojlib/game/GameConfig.aidl b/src/main/aidl/pojlib/game/GameConfig.aidl
+new file mode 100644
+index 0000000..1c2ff2d
+--- /dev/null
++++ b/src/main/aidl/pojlib/game/GameConfig.aidl
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++parcelable GameConfig;
+diff --git a/src/main/aidl/pojlib/game/IGameCallback.aidl b/src/main/aidl/pojlib/game/IGameCallback.aidl
+new file mode 100644
+index 0000000..8895370
+--- /dev/null
++++ b/src/main/aidl/pojlib/game/IGameCallback.aidl
+@@ -0,0 +1,8 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++oneway interface IGameCallback {
++    void onGameStarted();
++    void onGameStopped(int exitCode);
++    void onGameCrashed(String reason);
++}
+diff --git a/src/main/aidl/pojlib/game/IGameService.aidl b/src/main/aidl/pojlib/game/IGameService.aidl
+new file mode 100644
+index 0000000..08b2587
+--- /dev/null
++++ b/src/main/aidl/pojlib/game/IGameService.aidl
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import pojlib.game.GameConfig;
++import pojlib.game.IGameCallback;
++
++/** Lo ofrece GameService, en el proceso :game. */
++interface IGameService {
++    /** Hay que llamarlo antes de startGame. Devuelve el pid del proceso del juego. */
++    int registerCallback(IGameCallback callback);
++    /** Lanza IllegalStateException si ya hay un juego abierto. */
++    void startGame(in GameConfig config);
++    /** Pide a Minecraft que guarde y se cierre; si no responde, termina el proceso. */
++    void stopGame();
++}
+diff --git a/src/main/java/org/lwjgl/glfw/CallbackBridge.java b/src/main/java/org/lwjgl/glfw/CallbackBridge.java
+index 7664579..ecae172 100644
+--- a/src/main/java/org/lwjgl/glfw/CallbackBridge.java
++++ b/src/main/java/org/lwjgl/glfw/CallbackBridge.java
+@@ -9,9 +9,8 @@ import androidx.annotation.Nullable;
+ import java.util.ArrayList;
+ 
+ import dalvik.annotation.optimization.CriticalNative;
+-import pojlib.UnityPlayerActivity;
+-
+-import pojlib.UnityPlayerActivity;
++import pojlib.GameActivity;
++import pojlib.game.GameSession;
+ import pojlib.input.GrabListener;
+ import pojlib.input.LwjglGlfwKeycode;
+ 
+@@ -108,12 +107,12 @@ public class CallbackBridge {
+     public static @Nullable String accessAndroidClipboard(int type, String copy) {
+         switch (type) {
+             case CLIPBOARD_COPY:
+-                UnityPlayerActivity.GLOBAL_CLIPBOARD.setPrimaryClip(ClipData.newPlainText("Copy", copy));
++                GameActivity.GLOBAL_CLIPBOARD.setPrimaryClip(ClipData.newPlainText("Copy", copy));
+                 return null;
+ 
+             case CLIPBOARD_PASTE:
+-                if (UnityPlayerActivity.GLOBAL_CLIPBOARD.hasPrimaryClip() && UnityPlayerActivity.GLOBAL_CLIPBOARD.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)) {
+-                    return UnityPlayerActivity.GLOBAL_CLIPBOARD.getPrimaryClip().getItemAt(0).getText().toString();
++                if (GameActivity.GLOBAL_CLIPBOARD.hasPrimaryClip() && GameActivity.GLOBAL_CLIPBOARD.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)) {
++                    return GameActivity.GLOBAL_CLIPBOARD.getPrimaryClip().getItemAt(0).getText().toString();
+                 } else {
+                     return "";
+                 }
+@@ -168,9 +167,10 @@ public class CallbackBridge {
+         isGrabbing = grabbing;
+     }
+ 
++    // Called from a JRE shutdown hook, while Minecraft may still be saving the world.
++    // The native side looks this method up by name.
+     public static void restartUnitySession(Activity activity) {
+-        UnityPlayerActivity unity = (UnityPlayerActivity) activity;
+-        unity.reinitUnity();
++        GameSession.onJvmShutdown();
+     }
+ 
+     public static void addGrabListener(GrabListener listener) {
+diff --git a/src/main/java/pojlib/API.java b/src/main/java/pojlib/API.java
+index ab10565..b3a02d7 100644
+--- a/src/main/java/pojlib/API.java
++++ b/src/main/java/pojlib/API.java
+@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
+ 
+ import com.google.gson.JsonObject;
+ 
+-import org.lwjgl.glfw.CallbackBridge;
+ 
+ import pojlib.account.MinecraftAccount;
+ import pojlib.util.FileUtil;
+@@ -63,7 +62,7 @@ public class API {
+     public static MinecraftInstances.Instance currentInstance;
+     private static boolean hasWifi;
+     public static boolean advancedDebugger;
+-    public static boolean gameReady = false;
++    public static volatile boolean gameReady = false;
+ 
+ 
+     /**
+@@ -236,16 +235,6 @@ public class API {
+         InstanceHandler.launchInstance(activity, account, instance);
+     }
+ 
+-    /**
+-     * Kill the current instance
+-     *
+-     * @param activity Android activity object
+-     */
+-    public static void restartLauncher(Activity activity) {
+-        Logger.getInstance().appendToLog("QuestCraft: Restarting launcher...");
+-        CallbackBridge.restartUnitySession(activity);
+-    }
+-
+     /**
+      * Removes the user account
+      *
+diff --git a/src/main/java/pojlib/UnityPlayerActivity.java b/src/main/java/pojlib/GameActivity.java
+similarity index 62%
+rename from src/main/java/pojlib/UnityPlayerActivity.java
+rename to src/main/java/pojlib/GameActivity.java
+index 84a40bf..0a8e7eb 100644
+--- a/src/main/java/pojlib/UnityPlayerActivity.java
++++ b/src/main/java/pojlib/GameActivity.java
+@@ -7,81 +7,61 @@ import static org.lwjgl.glfw.CallbackBridge.sendMouseButton;
+ 
+ import android.annotation.SuppressLint;
+ import android.app.Activity;
+-import android.app.Activity;
+-import android.app.ActivityGroup;
+-import android.app.ActivityManager;
+ import android.content.ClipData;
+ import android.content.ClipboardManager;
+-import android.content.Context;
+-import android.content.Intent;
+-import android.content.res.Configuration;
+ import android.os.Build;
+ import android.os.Bundle;
+-import android.os.Process;
+-import android.util.DisplayMetrics;
+-import android.view.InputDevice;
+ import android.util.DisplayMetrics;
++import android.util.Log;
+ import android.view.InputDevice;
+ import android.view.KeyEvent;
+ import android.view.MotionEvent;
++import android.view.SurfaceHolder;
++import android.view.SurfaceView;
+ import android.view.Window;
+ import android.view.WindowManager;
+ 
+-import com.unity3d.player.IUnityPlayerLifecycleEvents;
+-import com.unity3d.player.UnityPlayer;
+-
+ import org.lwjgl.glfw.CallbackBridge;
+ 
+ import java.io.File;
+ import java.io.IOException;
+-import java.nio.file.Files;
+-import java.nio.file.Paths;
++import org.apache.commons.io.FileUtils;
++
++import java.nio.charset.StandardCharsets;
++import java.util.ArrayList;
++import java.util.List;
+ import java.util.Objects;
+ 
+ import fr.spse.gamepad_remapper.RemapperManager;
+ import fr.spse.gamepad_remapper.RemapperView;
++import pojlib.account.MinecraftAccount;
++import pojlib.game.GameConfig;
++import pojlib.game.GameSession;
+ import pojlib.input.AWTInputBridge;
+ import pojlib.input.EfficientAndroidLWJGLKeycode;
+-import pojlib.input.GrabListener;
+ import pojlib.input.LwjglGlfwKeycode;
+ import pojlib.input.gamepad.DefaultDataProvider;
+ import pojlib.input.gamepad.Gamepad;
++import pojlib.install.Installer;
+ import pojlib.util.Constants;
+ import pojlib.util.FileUtil;
++import pojlib.util.JREUtils;
+ import pojlib.util.Logger;
+-import pojlib.util.download.DownloadManager;
+-import pojlib.util.download.DownloadUtils;
+-
+-public class UnityPlayerActivity extends ActivityGroup implements IUnityPlayerLifecycleEvents, GrabListener
++import pojlib.util.VLoader;
++import pojlib.util.json.MinecraftInstances;
++
++/**
++ * Pantalla del juego en el proceso :game. Sustituye a UnityPlayerActivity.
++ *
++ * Minecraft dibuja en memoria y Vivecraft envía cada ojo a OpenXR, así que la
++ * superficie queda negra: existe porque OpenXR necesita una actividad visible.
++ */
++public class GameActivity extends Activity implements SurfaceHolder.Callback
+ {
+-    protected UnityPlayer mUnityPlayer; // don't change the name of this variable; referenced from native code
+     public static volatile ClipboardManager GLOBAL_CLIPBOARD;
+     private Gamepad mGamepad = null;
+-
+     private RemapperManager mInputManager;
+-
+-    private boolean mLastGrabState = false;
+-
+-    // Override this in your custom UnityPlayerActivity to tweak the command line arguments passed to the Unity Android Player
+-    // The command line arguments are passed as a string, separated by spaces
+-    // UnityPlayerActivity calls this from 'onCreate'
+-    // Supported: -force-gles20, -force-gles30, -force-gles31, -force-gles31aep, -force-gles32, -force-gles, -force-vulkan
+-    // See https://docs.unity3d.com/Manual/CommandLineArguments.html
+-    // @param cmdLine the current command line arguments, may be null
+-    // @return the modified command line string or null
+-    private String appendCommandLineArgument(String cmdLine, String arg) {
+-        if (arg == null || arg.isEmpty())
+-            return cmdLine;
+-        else if (cmdLine == null || cmdLine.isEmpty())
+-            return arg;
+-        else
+-            return cmdLine + " " + arg;
+-    }
+-
+-    protected String updateUnityCommandLineArguments(String cmdLine)
+-    {
+-        return appendCommandLineArgument(cmdLine, "-androidChainedSignalHandlerBehavior=disabled");
+-    }
++    private boolean mGameStarted = false;
+ 
+     // Setup activity layout
+     @Override protected void onCreate(Bundle savedInstanceState) {
+@@ -90,13 +70,15 @@ public class UnityPlayerActivity extends ActivityGroup implements IUnityPlayerLi
+         requestWindowFeature(Window.FEATURE_NO_TITLE);
+         super.onCreate(savedInstanceState);
+ 
+-        String cmdLine = updateUnityCommandLineArguments(getIntent().getStringExtra("unity"));
+-        getIntent().putExtra("unity", cmdLine);
++        if (GameSession.config() == null) {
++            finish();
++            return;
++        }
+ 
+-        mUnityPlayer = new UnityPlayer(this, this);
+-        setContentView(mUnityPlayer);
++        SurfaceView surface = new SurfaceView(this);
++        surface.getHolder().addCallback(this);
++        setContentView(surface);
+         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+-        mUnityPlayer.requestFocus();
+ 
+         updateWindowSize(this);
+         GLOBAL_CLIPBOARD = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+@@ -138,14 +120,85 @@ public class UnityPlayerActivity extends ActivityGroup implements IUnityPlayerLi
+         return lwjgl.getAbsolutePath();
+     }
+ 
+-    public void reinitUnity() {
+-        this.runOnUiThread(() -> {
+-            Intent start = this.getPackageManager().getLaunchIntentForPackage(getApplicationInfo().packageName);
+-            start.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+-            this.startActivity(start);
+-            this.finish();
+-            Process.killProcess(Process.myPid());
+-        });
++    @Override public void surfaceCreated(SurfaceHolder holder) {
++        if (mGameStarted) return;
++        mGameStarted = true;
++        new Thread(this::runGame, "Minecraft").start();
++    }
++
++    @Override public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
++    }
++
++    @Override public void surfaceDestroyed(SurfaceHolder holder) {
++    }
++
++    private void runGame() {
++        try {
++            GameConfig config = GameSession.config();
++            MinecraftInstances.Instance instance = prepare(config);
++
++            JREUtils.redirectAndPrintJRELog();
++            JREUtils.relocateLibPath(this, instance);
++            JREUtils.setJavaEnvironment(this, instance);
++            if (!JREUtils.initJavaRuntime(this)) {
++                throw new IOException("no se pudo cargar Java");
++            }
++            VLoader.setAndroidInitInfo(this);
++
++            List<String> args = new ArrayList<>(config.jvmArgs);
++            args.addAll(instance.generateLaunchArgs(API.currentAcc));
++            GameSession.onJvmStarting();
++            GameSession.stopped(JREUtils.launchJavaVM(this, args, instance));
++        } catch (Throwable e) {
++            Logger.getInstance().appendToLog("Game launch failed: " + Log.getStackTraceString(e));
++            GameSession.crashed(e.getMessage() == null ? e.toString() : e.getMessage());
++        }
++    }
++
++    /** Pasa la configuración del launcher a las clases de Pojlib y copia sus archivos. */
++    private MinecraftInstances.Instance prepare(GameConfig config) throws IOException {
++        MinecraftAccount account = new MinecraftAccount();
++        account.username = config.username;
++        account.uuid = config.uuid;
++        account.accessToken = config.accessToken;
++        API.currentAcc = account;
++        API.model = Build.MODEL;
++        API.customRAMValue = true;
++        API.memoryValue = String.valueOf(config.ramMb);
++
++        MinecraftInstances.Instance instance = new MinecraftInstances.Instance();
++        instance.instanceName = "openforge";
++        instance.versionName = config.version;
++        instance.mainClass = config.mainClass;
++        instance.gameDir = config.gameDir;
++        instance.assetsDir = config.assetsDir;
++        instance.assetIndex = config.assetIndex;
++        API.currentInstance = instance;
++
++        // El launcher no descarga LWJGL: el de Pojlib es el único que funciona en Android.
++        List<String> classpath = new ArrayList<>(config.classpath);
++        classpath.add(installLWJGL(this));
++        classpath.add(Constants.USER_HOME + "/hacks/ResConfHack.jar");
++        instance.classpath = String.join(File.pathSeparator, classpath);
++
++        // Ajustes de Pojlib para las Quest: solo la primera vez, para no pisar los del jugador.
++        if (!new File(instance.gameDir, "options.txt").exists()) {
++            Installer.moveLocalAssets(this, instance);
++        }
++        if (config.renderDistance > 0) {
++            setRenderDistance(new File(instance.gameDir, "options.txt"), config.renderDistance);
++        }
++        Installer.installHacks(this);
++        Installer.installXawt(this);
++        MinecraftInstances.CheckVivecraftConfig(instance);
++        return instance;
++    }
++
++    private static void setRenderDistance(File options, int chunks) throws IOException {
++        List<String> lines = new ArrayList<>(FileUtils.readLines(options, StandardCharsets.UTF_8));
++        lines.removeIf(line -> line.startsWith("renderDistance:"));
++        lines.add("renderDistance:" + chunks);
++        FileUtils.writeLines(options, "UTF-8", lines);
+     }
+ 
+     public static DisplayMetrics getDisplayMetrics(Activity activity) {
+@@ -236,9 +289,6 @@ public class UnityPlayerActivity extends ActivityGroup implements IUnityPlayerLi
+         }
+         if(mouseCursorIndex == -1) return false; // we cant consoom that, theres no mice!
+ 
+-        // Make sure we grabbed the mouse if necessary
+-        updateGrabState(CallbackBridge.isGrabbing());
+-
+         switch(event.getActionMasked()) {
+             case MotionEvent.ACTION_HOVER_MOVE:
+                 CallbackBridge.mouseX = (event.getX(mouseCursorIndex) * 100);
+@@ -343,136 +393,4 @@ public class UnityPlayerActivity extends ActivityGroup implements IUnityPlayerLi
+         sendMouseButton(glfwButton, status);
+         return true;
+     }
+-
+-    @Override
+-    public void onGrabState(boolean isGrabbing) {
+-        mUnityPlayer.post(()->updateGrabState(isGrabbing));
+-    }
+-
+-    // private TouchEventProcessor pickEventProcessor(boolean isGrabbing) {
+-    //    return isGrabbing ? mIngameProcessor : mInGUIProcessor;
+-    // }
+-
+-    private void updateGrabState(boolean isGrabbing) {
+-        // if(mLastGrabState != isGrabbing) {
+-        //     mCurrentTouchProcessor.cancelPendingActions();
+-        //     mCurrentTouchProcessor = pickEventProcessor(isGrabbing);
+-        //     mLastGrabState = isGrabbing;
+-        // }
+-    }
+-
+-        @Override
+-    public boolean onKeyMultiple(int keyCode, int repeatCount, KeyEvent event) {
+-        return super.onKeyMultiple(keyCode, repeatCount, event);
+-    }
+-
+-    // When Unity player unloaded move task to background
+-    @Override public void onUnityPlayerUnloaded() {
+-        moveTaskToBack(true);
+-    }
+-
+-    // Callback before Unity player process is killed
+-    @Override public void onUnityPlayerQuitted() {
+-    }
+-
+-    @Override protected void onNewIntent(Intent intent)
+-    {
+-        // To support deep linking, we need to make sure that the client can get access to
+-        // the last sent intent. The clients access this through a JNI api that allows them
+-        // to get the intent set on launch. To update that after launch we have to manually
+-        // replace the intent with the one caught here.
+-        setIntent(intent);
+-        mUnityPlayer.newIntent(intent);
+-    }
+-
+-    // Quit Unity
+-    @Override protected void onDestroy ()
+-    {
+-        mUnityPlayer.destroy();
+-        super.onDestroy();
+-    }
+-
+-    // If the activity is in multi window mode or resizing the activity is allowed we will use
+-    // onStart/onStop (the visibility callbacks) to determine when to pause/resume.
+-    // Otherwise it will be done in onPause/onResume as Unity has done historically to preserve
+-    // existing behavior.
+-    @Override protected void onStop()
+-    {
+-        super.onStop();
+-
+-        mUnityPlayer.pause();
+-    }
+-
+-    @Override protected void onStart()
+-    {
+-        super.onStart();
+-
+-        mUnityPlayer.resume();
+-    }
+-
+-    // Pause Unity
+-    @Override protected void onPause()
+-    {
+-        super.onPause();
+-
+-        mUnityPlayer.pause();
+-    }
+-
+-    // Resume Unity
+-    @Override protected void onResume()
+-    {
+-        super.onResume();
+-
+-        mUnityPlayer.resume();
+-    }
+-
+-    // Low Memory Unity
+-    @Override public void onLowMemory()
+-    {
+-        super.onLowMemory();
+-        mUnityPlayer.lowMemory();
+-    }
+-
+-    // Trim Memory Unity
+-    @Override public void onTrimMemory(int level)
+-    {
+-        super.onTrimMemory(level);
+-        if (level == TRIM_MEMORY_RUNNING_CRITICAL)
+-        {
+-            mUnityPlayer.lowMemory();
+-        }
+-    }
+-
+-    // This ensures the layout will be correct.
+-    @Override public void onConfigurationChanged(Configuration newConfig)
+-    {
+-        super.onConfigurationChanged(newConfig);
+-        mUnityPlayer.configurationChanged(newConfig);
+-    }
+-
+-    // Notify Unity of the focus change.
+-    @Override public void onWindowFocusChanged(boolean hasFocus)
+-    {
+-        super.onWindowFocusChanged(hasFocus);
+-        mUnityPlayer.windowFocusChanged(hasFocus);
+-    }
+-
+-/*    // For some reason the multiple keyevent type is not supported by the ndk.
+-    // Force event injection by overriding dispatchKeyEvent().
+-    @Override public boolean dispatchKeyEvent(KeyEvent event)
+-    {
+-        if (event.getAction() == KeyEvent.ACTION_MULTIPLE)
+-            return mUnityPlayer.injectEvent(event);
+-        return super.dispatchKeyEvent(event);
+-    }*/
+-
+-    // Pass any events not handled by (unfocused) views straight to UnityPlayer
+-    @Override public boolean onKeyUp(int keyCode, KeyEvent event)     {
+-        return mUnityPlayer.injectEvent(event);
+-    }
+-    @Override public boolean onKeyDown(int keyCode, KeyEvent event)   {
+-        return mUnityPlayer.injectEvent(event);
+-    }
+-    @Override public boolean onTouchEvent(MotionEvent event)          { return mUnityPlayer.injectEvent(event); }
+-    /*API12*/ public boolean onGenericMotionEvent(MotionEvent event)  { return mUnityPlayer.injectEvent(event); }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/pojlib/InstanceHandler.java b/src/main/java/pojlib/InstanceHandler.java
+index 23c66c0..8f74d44 100644
+--- a/src/main/java/pojlib/InstanceHandler.java
++++ b/src/main/java/pojlib/InstanceHandler.java
+@@ -182,7 +182,7 @@ public class InstanceHandler {
+                 CompletableFuture<String> minecraftClasspath = Installer.installLibraries(minecraftVersionInfo, gameDir);
+                 CompletableFuture<String> modLoaderClasspath = Installer.installLibraries(finalModLoaderVersionInfo, gameDir);
+                 CompletableFuture<String> assetsFuture = Installer.installAssets(minecraftVersionInfo, gameDir);
+-                String lwjgl = UnityPlayerActivity.installLWJGL(activity);
++                String lwjgl = GameActivity.installLWJGL(activity);
+ 
+                 CompletableFuture<Void> installFuture = CompletableFuture.allOf(clientClasspath, minecraftClasspath, modLoaderClasspath, assetsFuture);
+                 installFuture.get();
+diff --git a/src/main/java/pojlib/game/AppUpdater.java b/src/main/java/pojlib/game/AppUpdater.java
+new file mode 100644
+index 0000000..0e12c3e
+--- /dev/null
++++ b/src/main/java/pojlib/game/AppUpdater.java
+@@ -0,0 +1,108 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import android.app.Activity;
++import android.app.PendingIntent;
++import android.content.BroadcastReceiver;
++import android.content.Context;
++import android.content.Intent;
++import android.content.IntentFilter;
++import android.content.pm.PackageInstaller;
++import android.net.Uri;
++import android.os.Handler;
++import android.os.Looper;
++import android.provider.Settings;
++import android.util.Log;
++
++import androidx.annotation.Keep;
++
++import java.io.File;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.OutputStream;
++import java.nio.file.Files;
++
++/**
++ * Cambia la app por una versión nueva. Android comprueba que lleve la misma firma y, si
++ * sale bien, cierra la app: por eso solo se avisa a Rust de los fallos.
++ */
++@Keep
++public final class AppUpdater {
++    private static final String TAG = "AppUpdater";
++    private static final Handler MAIN = new Handler(Looper.getMainLooper());
++    private static BroadcastReceiver receiver;
++
++    private AppUpdater() {}
++
++    private static native void onUpdateFailed(String reason);
++
++    /** Se llama en el hilo principal. */
++    @Keep
++    public static void install(Activity activity, String apkPath) {
++        if (!activity.getPackageManager().canRequestPackageInstalls()) {
++            activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
++                    Uri.parse("package:" + activity.getPackageName())));
++            throw new IllegalStateException(
++                    "permite a OpenForge VR instalar aplicaciones y vuelve a pulsar Actualizar");
++        }
++        Context context = activity.getApplicationContext();
++        String action = context.getPackageName() + ".UPDATE_STATUS";
++        if (receiver != null) context.unregisterReceiver(receiver);
++        receiver = new BroadcastReceiver() {
++            @Override
++            public void onReceive(Context c, Intent intent) {
++                onStatus(activity, intent);
++            }
++        };
++        context.registerReceiver(receiver, new IntentFilter(action), Context.RECEIVER_NOT_EXPORTED);
++        new Thread(() -> {
++            try {
++                commit(context, new File(apkPath), action);
++            } catch (IOException | RuntimeException e) {
++                Log.e(TAG, "No se pudo actualizar", e);
++                MAIN.post(() -> onUpdateFailed("no se pudo instalar: " + e.getMessage()));
++            }
++        }, "AppUpdater").start();
++    }
++
++    private static void commit(Context context, File apk, String action) throws IOException {
++        PackageInstaller installer = context.getPackageManager().getPackageInstaller();
++        PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
++                PackageInstaller.SessionParams.MODE_FULL_INSTALL);
++        params.setAppPackageName(context.getPackageName());
++        params.setSize(apk.length());
++        // Una app puede actualizarse a sí misma sin preguntar; si Android quiere, pregunta igual.
++        params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
++        int id = installer.createSession(params);
++        try (PackageInstaller.Session session = installer.openSession(id)) {
++            try (InputStream in = Files.newInputStream(apk.toPath());
++                 OutputStream out = session.openWrite("app.apk", 0, apk.length())) {
++                in.transferTo(out);
++                session.fsync(out);
++            }
++            // Mutable: Android añade el resultado al Intent.
++            PendingIntent status = PendingIntent.getBroadcast(context, id,
++                    new Intent(action).setPackage(context.getPackageName()),
++                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
++            session.commit(status.getIntentSender());
++        } catch (IOException | RuntimeException e) {
++            installer.abandonSession(id);
++            throw e;
++        }
++    }
++
++    private static void onStatus(Activity activity, Intent result) {
++        int status = result.getIntExtra(PackageInstaller.EXTRA_STATUS,
++                PackageInstaller.STATUS_FAILURE);
++        if (status == PackageInstaller.STATUS_SUCCESS) return;
++        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
++            Intent confirm = result.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
++            if (confirm != null) activity.startActivity(confirm);
++            return;
++        }
++        String message = result.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
++        onUpdateFailed(status == PackageInstaller.STATUS_FAILURE_ABORTED
++                ? "actualización cancelada"
++                : "Android no ha aceptado la actualización: " + message);
++    }
++}
+diff --git a/src/main/java/pojlib/game/GameClient.java b/src/main/java/pojlib/game/GameClient.java
+new file mode 100644
+index 0000000..f77315b
+--- /dev/null
++++ b/src/main/java/pojlib/game/GameClient.java
+@@ -0,0 +1,185 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import android.app.Activity;
++import android.app.ActivityManager;
++import android.app.ApplicationExitInfo;
++import android.content.ComponentName;
++import android.content.Context;
++import android.content.Intent;
++import android.content.ServiceConnection;
++import android.os.Handler;
++import android.os.IBinder;
++import android.os.Looper;
++import android.os.RemoteException;
++import android.util.Log;
++
++import androidx.annotation.Keep;
++
++import org.json.JSONException;
++
++import java.util.List;
++
++/**
++ * Lado del launcher. Rust llama a launch() y stop() por JNI y registra los
++ * métodos nativos antes de la primera llamada. Todo ocurre en el hilo principal.
++ */
++@Keep
++public final class GameClient {
++    private static final String TAG = "GameClient";
++    private static final int EXIT_INFO_ATTEMPTS = 10;
++    private static final long EXIT_INFO_DELAY_MS = 200;
++
++    private static final Handler MAIN = new Handler(Looper.getMainLooper());
++    private static Connection current;
++
++    private GameClient() {}
++
++    private static native void onGameStarted();
++
++    private static native void onGameStopped(int exitCode);
++
++    private static native void onGameCrashed(String reason);
++
++    @Keep
++    public static void launch(Activity activity, String requestJson) throws JSONException {
++        if (current != null) throw new IllegalStateException("Minecraft ya está abierto");
++        Connection connection = new Connection(activity, new GameConfig(requestJson));
++        Intent intent = new Intent(activity, GameService.class);
++        if (!connection.context.bindService(intent, connection, Context.BIND_AUTO_CREATE)) {
++            connection.context.unbindService(connection);
++            throw new IllegalStateException("Android no ha podido abrir el proceso del juego");
++        }
++        current = connection;
++    }
++
++    @Keep
++    public static void stop(Activity activity) throws RemoteException {
++        if (current != null) current.stop();
++    }
++
++    private static final class Connection implements ServiceConnection {
++        final Context context;
++        private final Intent launcher;
++        private GameConfig config;
++        private IGameService service;
++        private int pid;
++        private boolean stopping;
++        private boolean finished;
++
++        Connection(Activity activity, GameConfig config) {
++            this.context = activity.getApplicationContext();
++            this.launcher = new Intent(activity, activity.getClass())
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
++            this.config = config;
++        }
++
++        @Override
++        public void onServiceConnected(ComponentName name, IBinder binder) {
++            if (finished) return;
++            if (stopping) {
++                finish(GameClient::onGameStoppedByUser);
++                return;
++            }
++            service = IGameService.Stub.asInterface(binder);
++            try {
++                pid = service.registerCallback(callback);
++                service.startGame(config);
++            } catch (RemoteException | RuntimeException e) {
++                Log.e(TAG, "No se pudo abrir el juego", e);
++                finish(() -> onGameCrashed("No se pudo abrir el juego: " + e.getMessage()));
++            }
++            config = null; // El token ya no hace falta en este proceso.
++        }
++
++        @Override
++        public void onServiceDisconnected(ComponentName name) {
++            // Minecraft termina con exit(): el proceso muere sin poder avisar.
++            service = null;
++            if (stopping) finish(GameClient::onGameStoppedByUser);
++            else MAIN.postDelayed(() -> reportExit(EXIT_INFO_ATTEMPTS), EXIT_INFO_DELAY_MS);
++        }
++
++        @Override
++        public void onBindingDied(ComponentName name) {
++            if (!finished) onServiceDisconnected(name);
++        }
++
++        void stop() throws RemoteException {
++            stopping = true;
++            if (service != null) service.stopGame();
++        }
++
++        /** Android tarda un poco en apuntar por qué ha muerto un proceso. */
++        private void reportExit(int attempts) {
++            if (finished) return;
++            ActivityManager manager = context.getSystemService(ActivityManager.class);
++            List<ApplicationExitInfo> exits =
++                    manager.getHistoricalProcessExitReasons(null, pid, 1);
++            if (pid != 0 && !exits.isEmpty()) {
++                ApplicationExitInfo info = exits.get(0);
++                if (info.getReason() == ApplicationExitInfo.REASON_EXIT_SELF
++                        && info.getStatus() == 0) finish(() -> onGameStopped(0));
++                else finish(() -> onGameCrashed(describe(info)));
++            } else if (attempts > 0) {
++                MAIN.postDelayed(() -> reportExit(attempts - 1), EXIT_INFO_DELAY_MS);
++            } else {
++                finish(() -> onGameCrashed("el proceso del juego se ha cerrado sin avisar"));
++            }
++        }
++
++        private void finish(Runnable report) {
++            if (finished) return;
++            finished = true;
++            service = null;
++            if (current == this) current = null;
++            // Si no, Android volvería a crear el proceso para mantener la conexión.
++            context.unbindService(this);
++            report.run();
++            try {
++                context.startActivity(launcher);
++            } catch (RuntimeException e) {
++                Log.w(TAG, "Android no deja volver al launcher", e);
++            }
++        }
++
++        private final IGameCallback callback = new IGameCallback.Stub() {
++            @Override
++            public void onGameStarted() {
++                MAIN.post(() -> {
++                    if (!finished) GameClient.onGameStarted();
++                });
++            }
++
++            @Override
++            public void onGameStopped(int exitCode) {
++                MAIN.post(() -> finish(() -> GameClient.onGameStopped(stopping ? 0 : exitCode)));
++            }
++
++            @Override
++            public void onGameCrashed(String reason) {
++                MAIN.post(() -> finish(() -> GameClient.onGameCrashed(reason)));
++            }
++        };
++    }
++
++    private static void onGameStoppedByUser() {
++        onGameStopped(0);
++    }
++
++    private static String describe(ApplicationExitInfo info) {
++        switch (info.getReason()) {
++            case ApplicationExitInfo.REASON_LOW_MEMORY:
++                return "Android se ha quedado sin memoria; baja la RAM del perfil";
++            case ApplicationExitInfo.REASON_EXIT_SELF:
++                return "código " + info.getStatus() + "; mira latestlog.txt";
++            case ApplicationExitInfo.REASON_CRASH_NATIVE:
++                return "fallo en una librería nativa; mira latestlog.txt";
++            case ApplicationExitInfo.REASON_SIGNALED:
++                return "el sistema ha terminado el proceso (señal " + info.getStatus()
++                        + "); puede ser falta de memoria";
++            default:
++                return "motivo " + info.getReason() + " de Android; mira latestlog.txt";
++        }
++    }
++}
+diff --git a/src/main/java/pojlib/game/GameConfig.java b/src/main/java/pojlib/game/GameConfig.java
+new file mode 100644
+index 0000000..4a80efa
+--- /dev/null
++++ b/src/main/java/pojlib/game/GameConfig.java
+@@ -0,0 +1,103 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import android.os.Parcel;
++import android.os.Parcelable;
++
++import org.json.JSONArray;
++import org.json.JSONException;
++import org.json.JSONObject;
++
++import java.util.ArrayList;
++import java.util.List;
++
++/**
++ * Todo lo que hace falta para abrir Minecraft. Los nombres del JSON son los de
++ * LaunchRequest, en launcher/src/java_bridge/mod.rs.
++ * No tiene toString() a propósito: contiene el token de acceso.
++ */
++public final class GameConfig implements Parcelable {
++    public final String username;
++    public final String uuid;
++    public final String accessToken;
++    public final String version;
++    public final String mainClass;
++    public final List<String> classpath;
++    public final List<String> jvmArgs;
++    public final String gameDir;
++    public final String assetsDir;
++    public final String assetIndex;
++    public final int ramMb;
++    /** En chunks; 0 deja la que haya en options.txt. */
++    public final int renderDistance;
++
++    public GameConfig(String json) throws JSONException {
++        JSONObject o = new JSONObject(json);
++        username = o.getString("username");
++        uuid = o.getString("uuid");
++        accessToken = o.getString("access_token");
++        version = o.getString("version");
++        mainClass = o.getString("main_class");
++        classpath = strings(o.getJSONArray("classpath"));
++        jvmArgs = strings(o.getJSONArray("jvm_args"));
++        gameDir = o.getString("game_dir");
++        assetsDir = o.getString("assets_dir");
++        assetIndex = o.getString("asset_index");
++        ramMb = o.getInt("ram_mb");
++        renderDistance = o.getInt("render_distance");
++    }
++
++    private static List<String> strings(JSONArray array) throws JSONException {
++        List<String> list = new ArrayList<>(array.length());
++        for (int i = 0; i < array.length(); i++) list.add(array.getString(i));
++        return list;
++    }
++
++    private GameConfig(Parcel in) {
++        username = in.readString();
++        uuid = in.readString();
++        accessToken = in.readString();
++        version = in.readString();
++        mainClass = in.readString();
++        classpath = in.createStringArrayList();
++        jvmArgs = in.createStringArrayList();
++        gameDir = in.readString();
++        assetsDir = in.readString();
++        assetIndex = in.readString();
++        ramMb = in.readInt();
++        renderDistance = in.readInt();
++    }
++
++    @Override
++    public void writeToParcel(Parcel out, int flags) {
++        out.writeString(username);
++        out.writeString(uuid);
++        out.writeString(accessToken);
++        out.writeString(version);
++        out.writeString(mainClass);
++        out.writeStringList(classpath);
++        out.writeStringList(jvmArgs);
++        out.writeString(gameDir);
++        out.writeString(assetsDir);
++        out.writeString(assetIndex);
++        out.writeInt(ramMb);
++        out.writeInt(renderDistance);
++    }
++
++    @Override
++    public int describeContents() {
++        return 0;
++    }
++
++    public static final Creator<GameConfig> CREATOR = new Creator<GameConfig>() {
++        @Override
++        public GameConfig createFromParcel(Parcel in) {
++            return new GameConfig(in);
++        }
++
++        @Override
++        public GameConfig[] newArray(int size) {
++            return new GameConfig[size];
++        }
++    };
++}
+diff --git a/src/main/java/pojlib/game/GameService.java b/src/main/java/pojlib/game/GameService.java
+new file mode 100644
+index 0000000..ee74224
+--- /dev/null
++++ b/src/main/java/pojlib/game/GameService.java
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import android.app.ActivityOptions;
++import android.app.Service;
++import android.content.Intent;
++import android.os.IBinder;
++import android.os.Process;
++import android.view.Display;
++
++import pojlib.GameActivity;
++
++/** Puerta de entrada al proceso :game. No está exportado: solo lo usa esta app. */
++public final class GameService extends Service {
++    private final IGameService.Stub binder = new IGameService.Stub() {
++        @Override
++        public int registerCallback(IGameCallback callback) {
++            GameSession.setCallback(callback);
++            return Process.myPid();
++        }
++
++        @Override
++        public void startGame(GameConfig config) {
++            GameSession.begin(config);
++            Intent intent = new Intent(GameService.this, GameActivity.class)
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
++            // El launcher vive en un panel 2D con su propia pantalla virtual. El juego
++            // tiene que ir a la pantalla principal o saldría como un rectángulo negro.
++            ActivityOptions options = ActivityOptions.makeBasic()
++                    .setLaunchDisplayId(Display.DEFAULT_DISPLAY);
++            startActivity(intent, options.toBundle());
++        }
++
++        @Override
++        public void stopGame() {
++            GameSession.stop();
++        }
++    };
++
++    @Override
++    public IBinder onBind(Intent intent) {
++        return binder;
++    }
++}
+diff --git a/src/main/java/pojlib/game/GameSession.java b/src/main/java/pojlib/game/GameSession.java
+new file mode 100644
+index 0000000..aff05f8
+--- /dev/null
++++ b/src/main/java/pojlib/game/GameSession.java
+@@ -0,0 +1,100 @@
++// SPDX-License-Identifier: LGPL-3.0-only
++package pojlib.game;
++
++import android.os.Handler;
++import android.os.Looper;
++import android.os.Process;
++import android.os.RemoteException;
++import android.util.Log;
++
++import pojlib.API;
++
++/**
++ * Estado del juego en el proceso :game. Es estático porque la JVM solo se puede
++ * arrancar una vez por proceso: cada partida usa un proceso nuevo.
++ */
++public final class GameSession {
++    private static final String TAG = "GameSession";
++    private static final int SIGTERM = 15;
++    private static final long READY_POLL_MS = 500;
++    /** Margen para que Minecraft guarde el mundo antes de terminar el proceso. */
++    private static final long SHUTDOWN_TIMEOUT_MS = 20_000;
++
++    private static final Handler MAIN = new Handler(Looper.getMainLooper());
++    private static GameConfig config;
++    private static IGameCallback callback;
++    private static boolean jvmRunning;
++    private static boolean closing;
++
++    private GameSession() {}
++
++    static synchronized void setCallback(IGameCallback value) {
++        callback = value;
++    }
++
++    static synchronized void begin(GameConfig value) {
++        if (config != null) throw new IllegalStateException("Minecraft ya está abierto");
++        config = value;
++    }
++
++    /** Configuración de esta partida; null si Android ha recreado el proceso por su cuenta. */
++    public static synchronized GameConfig config() {
++        return config;
++    }
++
++    /** Avisa de que el juego ha arrancado cuando Vivecraft activa API.gameReady. */
++    public static synchronized void onJvmStarting() {
++        jvmRunning = true;
++        MAIN.postDelayed(new Runnable() {
++            @Override
++            public void run() {
++                if (API.gameReady) report(IGameCallback::onGameStarted);
++                else MAIN.postDelayed(this, READY_POLL_MS);
++            }
++        }, READY_POLL_MS);
++    }
++
++    /** La JVM ha empezado a cerrarse: si se queda colgada, se termina el proceso. */
++    public static void onJvmShutdown() {
++        MAIN.postDelayed(() -> Process.killProcess(Process.myPid()), SHUTDOWN_TIMEOUT_MS);
++    }
++
++    public static void stopped(int exitCode) {
++        report(c -> c.onGameStopped(exitCode));
++        Process.killProcess(Process.myPid());
++    }
++
++    public static void crashed(String reason) {
++        report(c -> c.onGameCrashed(reason));
++        Process.killProcess(Process.myPid());
++    }
++
++    static synchronized void stop() {
++        if (closing) return;
++        closing = true;
++        if (jvmRunning) {
++            // La JVM atiende SIGTERM como System.exit: Minecraft guarda el mundo.
++            Process.sendSignal(Process.myPid(), SIGTERM);
++            onJvmShutdown();
++        } else {
++            Process.killProcess(Process.myPid());
++        }
++    }
++
++    private interface Event {
++        void send(IGameCallback callback) throws RemoteException;
++    }
++
++    private static void report(Event event) {
++        IGameCallback target;
++        synchronized (GameSession.class) {
++            target = callback;
++        }
++        if (target == null) return;
++        try {
++            event.send(target);
++        } catch (RemoteException e) {
++            Log.w(TAG, "El launcher ya no está abierto", e);
++        }
++    }
++}
+diff --git a/src/main/java/pojlib/install/Installer.java b/src/main/java/pojlib/install/Installer.java
+index b7c6118..b11241b 100644
+--- a/src/main/java/pojlib/install/Installer.java
++++ b/src/main/java/pojlib/install/Installer.java
+@@ -193,13 +193,26 @@ public class Installer {
+             FileUtils.writeByteArrayToFile(new File(instance.gameDir + "/options.txt"), FileUtil.loadFromAssetToByte(activity, "options.txt"));
+             FileUtils.writeByteArrayToFile(new File(instance.gameDir + "/servers.dat"), FileUtil.loadFromAssetToByte(activity, "servers.dat"));
+             FileUtils.writeByteArrayToFile(new File(instance.gameDir + "/config/vivecraft-client-config.json"), FileUtil.loadFromAssetToByte(activity, "vivecraft-client-config.json"));
+-            FileUtils.writeByteArrayToFile(new File(Constants.USER_HOME + "/hacks/ResConfHack.jar"), FileUtil.loadFromAssetToByte(activity, "hacks/ResConfHack.jar"));
+-            FileUtils.writeByteArrayToFile(new File(Constants.USER_HOME + "/hacks/resolv.conf"), FileUtil.loadFromAssetToByte(activity, "hacks/resolv.conf"));
++            installHacks(activity);
+         } catch (IOException e) {
+             e.printStackTrace();
+         }
+     }
+ 
++    public static void installHacks(Activity activity) throws IOException {
++        FileUtils.writeByteArrayToFile(new File(Constants.USER_HOME + "/hacks/forge-launcher.jar"), FileUtil.loadFromAssetToByte(activity, "hacks/forge-launcher.jar"));
++        FileUtils.writeByteArrayToFile(new File(Constants.USER_HOME + "/hacks/ResConfHack.jar"), FileUtil.loadFromAssetToByte(activity, "hacks/ResConfHack.jar"));
++        FileUtils.writeByteArrayToFile(new File(Constants.USER_HOME + "/hacks/resolv.conf"), FileUtil.loadFromAssetToByte(activity, "hacks/resolv.conf"));
++    }
++
++    // installJVM only copies it when it downloads the JRE itself
++    public static void installXawt(Activity activity) throws IOException {
++        File xawt = new File(activity.getFilesDir(), "runtimes/JRE/lib/libawt_xawt.so");
++        if (!xawt.exists()) {
++            Files.copy(Paths.get(activity.getApplicationInfo().nativeLibraryDir, "libawt_xawt.so"), xawt.toPath());
++        }
++    }
++
+     public static class AsyncDownload implements Runnable {
+         private final Map.Entry<String, JsonElement> entry;
+         private final String gameDir;
+diff --git a/src/main/java/pojlib/util/JREUtils.java b/src/main/java/pojlib/util/JREUtils.java
+index c5b582b..19a1a7c 100644
+--- a/src/main/java/pojlib/util/JREUtils.java
++++ b/src/main/java/pojlib/util/JREUtils.java
+@@ -27,7 +27,7 @@ import java.util.Map;
+ 
+ import pojlib.API;
+ 
+-import pojlib.UnityPlayerActivity;
++import pojlib.GameActivity;
+ import pojlib.install.Installer;
+ import pojlib.install.MinecraftMeta;
+ import pojlib.util.json.MinecraftInstances;
+@@ -60,6 +60,12 @@ public class JREUtils {
+         return libName;
+     }
+ 
++    /** Para quien no ha pasado por prelaunchCheck, que es quien fija runtimeDir. */
++    public static boolean initJavaRuntime(Context ctx) {
++        runtimeDir = ctx.getFilesDir() + "/runtimes/JRE";
++        return initJavaRuntime();
++    }
++
+     public static boolean initJavaRuntime() {
+         dlopen(findInLdLibPath("server/libjvm.so"));
+         dlopen(findInLdLibPath("libverify.so"));
+@@ -73,7 +79,7 @@ public class JREUtils {
+         dlopen(findInLdLibPath("libjli.so"));
+ 
+         String dlerr = dlerror();
+-        if(dlerr.contains(runtimeDir)) {
++        if(dlerr != null && dlerr.contains(runtimeDir)) {
+             Logger.getInstance().appendToLog("ERROR! Could not dlopen libraries! " + dlerr);
+             return false;
+         }
+@@ -91,7 +97,7 @@ public class JREUtils {
+         }
+ 
+         String dlerr = dlerror();
+-        if(dlerr.contains(runtimeDir)) {
++        if(dlerr != null && dlerr.contains(runtimeDir)) {
+             Logger.getInstance().appendToLog("ERROR! Could not dlopen extra natives! " + dlerr);
+             return false;
+         }
+@@ -196,7 +202,7 @@ public class JREUtils {
+         JREUtils.relocateLibPath(activity, instance);
+         setJavaEnvironment(activity, instance);
+ 
+-        UnityPlayerActivity.installLWJGL(activity);
++        GameActivity.installLWJGL(activity);
+         Installer.installClient(MinecraftMeta.getVersionInfo(instance.versionName), Constants.USER_HOME).get();
+         Installer.installLibraries(MinecraftMeta.getVersionInfo(instance.versionName), Constants.USER_HOME).get();
+         Installer.installAssets(MinecraftMeta.getVersionInfo(instance.versionName), Constants.USER_HOME).get();
+@@ -249,7 +255,6 @@ public class JREUtils {
+         userArgs.add("-Dorg.lwjgl.egl.libname=" + "/system/lib64/libEGL_dri.so");
+ 
+         userArgs.addAll(JVMArgs);
+-        System.out.println(JVMArgs);
+ 
+         if (API.currentAcc != null && !API.currentAcc.uuid.isEmpty()) {
+             System.out.println("UUID: " + API.currentAcc.uuid);
+diff --git a/src/main/jni/Android.mk b/src/main/jni/Android.mk
+index 5042b48..69fe057 100644
+--- a/src/main/jni/Android.mk
++++ b/src/main/jni/Android.mk
+@@ -36,6 +36,16 @@ LOCAL_SRC_FILES := \
+             vloader.cpp
+ include $(BUILD_SHARED_LIBRARY)
+ 
++# Same library under the name that Vivecraft's OpenXR-1.21.11 branch loads
++include $(CLEAR_VARS)
++LOCAL_LDLIBS := -llog -landroid -lGLESv3 -lvulkan -lEGL
++LOCAL_CFLAGS := -DXR_USE_PLATFORM_ANDROID -DXR_USE_GRAPHICS_API_OPENGL_ES
++LOCAL_SHARED_LIBRARIES := pojavexec openxr_loader
++LOCAL_MODULE := qcxr
++LOCAL_SRC_FILES := \
++            vloader.cpp
++include $(BUILD_SHARED_LIBRARY)
++
+ include $(CLEAR_VARS)
+ LOCAL_MODULE := istdio
+ LOCAL_SRC_FILES := \
+diff --git a/src/main/jni/awt_bridge.c b/src/main/jni/awt_bridge.c
+index acc125c..fee5bef 100644
+--- a/src/main/jni/awt_bridge.c
++++ b/src/main/jni/awt_bridge.c
+@@ -38,7 +38,7 @@ jint JNI_OnLoad(JavaVM* vm, void* reserved) {
+         dalvikJavaVMPtr = vm;
+         JNIEnv *env = NULL;
+         (*vm)->GetEnv(vm, (void**)&env, JNI_VERSION_1_4);
+-        class_MainActivity = (*env)->NewGlobalRef(env,(*env)->FindClass(env, "pojlib/UnityPlayerActivity"));
++        class_MainActivity = (*env)->NewGlobalRef(env,(*env)->FindClass(env, "pojlib/GameActivity"));
+         method_QuerySystemClipboard = (*env)->GetStaticMethodID(env, class_MainActivity, "querySystemClipboard", "()V");
+         method_PutClipboardData = (*env)->GetStaticMethodID(env, class_MainActivity, "putClipboardData", "(Ljava/lang/String;Ljava/lang/String;)V");
+     } else if (dalvikJavaVMPtr != vm) {
