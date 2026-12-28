@@ -3,7 +3,7 @@
 Launcher open source de Minecraft: Java Edition para Meta Quest: instala el juego,
 gestiona mods y lo lanza en VR estereoscópica. Repo: `openforgevr`. Licencia: LGPL-3.0.
 
-**Estado:** launcher, Pojlib, Vivecraft y Forge integrados en un APK firmado (`out/`). El launcher arranca en unas Quest 3S; el juego aún no se ha probado en ellas.
+**Estado:** launcher, Pojlib, Vivecraft y Forge integrados en un APK firmado (`out/`). Probado en unas Quest 3S: 11 minutos en un mundo en VR con Fabric 1.20.1. Forge y la instalación de actualizaciones, aún sin probar en gafas.
 Gafas admitidas: Quest 2, Pro, 3 y 3S.
 
 ## Mapa del proyecto
@@ -133,6 +133,8 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 
 - Un perfil sin `custom` usa siempre lo recomendado para sus gafas y su cargador. Cambiarlo pide
   confirmación y deja un aviso a la vista.
+- En unas Quest 3S, con 4096 MB para Java el juego llegó a ocupar 4,8 GB y Android lo cerró
+  (`LOW_MEMORY`). Por eso se recomiendan 3072 MB.
 - La distancia se escribe en `options.txt` solo cuando cambia (`applied_distance`), para respetar la
   que el jugador ponga dentro del juego.
 
@@ -154,6 +156,7 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 
 ## Pendiente de probar en unas Quest
 
+- Si los avisos `xrPathToString … hotbarNext` de Vivecraft (cientos por partida) afectan a los controles.
 - Que `GameActivity` se abra inmersiva desde el panel 2D y que Horizon OS vuelva al launcher al salir.
 - Que SIGTERM guarde el mundo; almacén seguro de tokens; permisos y arranque de la JVM.
 
