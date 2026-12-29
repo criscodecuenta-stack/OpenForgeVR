@@ -150,6 +150,7 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 ## Chat de voz (`voice.rs`, `pojlib.game.GameClient`)
 - Si el perfil tiene un mod con «voice» en el nombre, `GameClient` pide `RECORD_AUDIO` antes de abrir el juego. Si se niega, se juega igual.
 - Simple Voice Chat empieza silenciado y con pulsar para hablar. `voice::write_config` lo cambia una vez a activación por voz; después manda el jugador (`onboarding_finished=true`).
+- Probado en unas gafas por el usuario con la 0.2.1 (2026-12-29): funciona.
 - `config_version=1` es obligatorio: sin él, el mod migra el archivo y repite su asistente (comprobado en el PC con la 2.6.28).
 - Sus librerías nativas son de glibc y no cargan en Android. Opus tiene versión en Java dentro del mod.
 
@@ -173,7 +174,6 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 - Que `GameActivity` se abra inmersiva desde el panel 2D y que Horizon OS vuelva al launcher al salir.
 - Que SIGTERM guarde el mundo; almacén seguro de tokens; permisos y arranque de la JVM.
 
-- Chat de voz: permiso, micrófono por OpenSL y voz en un servidor con el mod (0.2.1).
 - Que «Informar de un fallo» abra el navegador (0.2.1).
 
 ## Pendiente del usuario
