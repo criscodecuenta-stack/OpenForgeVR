@@ -3,7 +3,7 @@
 Launcher libre de **Minecraft: Java Edition** para **Meta Quest 2, Pro, 3 y 3S**. Instala el juego con
 Fabric o Forge, añade Vivecraft y los mods de optimización de cada versión, y lo abre en realidad virtual.
 
-> Versión en pruebas. No es un producto oficial de Minecraft ni tiene relación con Mojang, Microsoft o Meta.
+> No es un producto oficial de Minecraft ni tiene relación con Mojang, Microsoft o Meta.
 
 ## Instalar
 

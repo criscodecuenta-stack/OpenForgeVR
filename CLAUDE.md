@@ -173,8 +173,8 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 - Que `GameActivity` se abra inmersiva desde el panel 2D y que Horizon OS vuelva al launcher al salir.
 - Que SIGTERM guarde el mundo; almacén seguro de tokens; permisos y arranque de la JVM.
 
-- Chat de voz: permiso, micrófono por OpenSL y voz en un servidor con el mod (0.3.0).
-- Que «Informar de un fallo» abra el navegador (0.3.0).
+- Chat de voz: permiso, micrófono por OpenSL y voz en un servidor con el mod (0.2.1).
+- Que «Informar de un fallo» abra el navegador (0.2.1).
 
 ## Pendiente del usuario
 
