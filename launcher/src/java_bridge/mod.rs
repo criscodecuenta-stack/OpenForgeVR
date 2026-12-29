@@ -24,7 +24,7 @@ use std::sync::{Mutex, OnceLock};
 
 use anyhow::{Result, bail};
 use serde::Serialize;
-use tauri::{AppHandle, Emitter};
+use tauri::{AppHandle, Emitter, Manager};
 
 #[cfg(target_os = "android")]
 #[path = "android.rs"]
@@ -94,12 +94,31 @@ fn on_game_started() {
     set_state(GameState::Running);
 }
 
+/// Lo que dice el registro de la partida, si acabó con un error de Java.
+fn cause() -> Option<String> {
+    let app = APP.get()?;
+    let state = app.try_state::<crate::AppState>()?;
+    let account = state.auth.try_lock().ok().and_then(|auth| auth.account());
+    crate::report::cause(
+        &state.paths.game_log(),
+        account.as_ref().map(|a| a.username.as_str()),
+    )
+}
+
 fn on_game_stopped(code: i32) {
-    set_state(GameState::Stopped { code });
+    match (code != 0).then(cause).flatten() {
+        Some(cause) => set_state(GameState::Crashed {
+            reason: format!("{cause} (código {code})"),
+        }),
+        None => set_state(GameState::Stopped { code }),
+    }
 }
 
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
-fn on_game_crashed(reason: String) {
+fn on_game_crashed(mut reason: String) {
+    if let Some(cause) = cause() {
+        reason = format!("{cause} ({reason})");
+    }
     set_state(GameState::Crashed { reason });
 }
 

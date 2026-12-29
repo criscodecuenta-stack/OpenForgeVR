@@ -125,6 +125,10 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
   Si cambia el formato de ese archivo hay que subir `STEPS_FORMAT`.
 - En la 1.21.11 el Minecraft parcheado no va en el classpath: `ForgeLauncher` lo añade tras crearlo (de ahí el
   `--add-opens`). Java descarta lo que no existe al arrancar, y la primera partida fallaría.
+- «Código 1» es un error de Java que sale de `main` antes de Minecraft (`JLI_Launch` devuelve 1). Se reproduce si
+  falla la descarga de los nombres de Mojang (`DOWNLOAD_MOJMAPS`). Desde la 0.2.2 los baja Rust en la 1.20.1; en la
+  1.21.11 Forge los modifica (`--sanitize`), así que `ForgeLauncher` los pide hasta tres veces, con límite de espera.
+- Si una partida acaba con error, la interfaz enseña el motivo de `latestlog.txt` (`report::cause`).
 - Forge no arranca si dos módulos contienen el mismo paquete. Por eso Vivecraft para Forge no
   incluye OpenVR (`Vivecraft/forge/build.gradle`): ya está en el LWJGL de Pojlib.
 - Para Fabric se usa el Vivecraft publicado por QuestCraft, no el compilado aquí.

@@ -114,6 +114,30 @@ fn excerpt(log: &str) -> String {
     text
 }
 
+static THROWN: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r#"^(?:Exception in thread "[^"]*" )?((?:[a-z]\w*\.)+\w*(?:Exception|Error)\w*(?::.*)?)$"#,
+    )
+    .expect("expresión fija")
+});
+
+/// El motivo de fondo del último error de Java, para enseñarlo en vez de un número.
+pub fn cause(log: &Path, username: Option<&str>) -> Option<String> {
+    let bytes = std::fs::read(log).ok()?;
+    let text = String::from_utf8_lossy(&bytes);
+    let lines: Vec<&str> = text.lines().map(str::trim_end).collect();
+    let start = lines.iter().rposition(|l| THROWN.is_match(l))?;
+    let mut reason = THROWN.captures(lines[start])?[1].to_owned();
+    for line in &lines[start + 1..] {
+        if let Some(cause) = line.strip_prefix("Caused by: ") {
+            reason = cause.to_owned();
+        } else if !line.starts_with(char::is_whitespace) {
+            break;
+        }
+    }
+    Some(clean(&reason, username).chars().take(MAX_LINE).collect())
+}
+
 /// `facts`: versión, gafas, perfil… `log`: el de la última partida, si lo hay.
 pub fn build(facts: &[(&str, String)], log: &Path, username: Option<&str>) -> String {
     let mut text: String = facts.iter().map(|(k, v)| format!("- {k}: {v}\n")).collect();
@@ -181,6 +205,25 @@ mod tests {
             clean("[18:15:27] Forge 47.4.32", None),
             "[18:15:27] Forge 47.4.32"
         );
+    }
+
+    #[test]
+    fn finds_the_cause_of_a_crash() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("latestlog.txt");
+        let read = |log: &str| {
+            std::fs::write(&path, log).unwrap();
+            cause(&path, None)
+        };
+        let step = "[OpenForge] Preparando Forge: paso 2 de 6\n\
+            Exception in thread \"main\" java.lang.RuntimeException: java.net.UnknownHostException: a.b\n\
+            \tat x.Y.z(Y.java:1)\nCaused by: java.net.UnknownHostException: a.b\n\t... 3 more\n\
+            Java Exit code: 1\n";
+        assert_eq!(read(step).unwrap(), "java.net.UnknownHostException: a.b");
+        let late = "java.io.IOException: aviso viejo\n\tat x.Y.z(Y.java:1)\nlisto\njava.lang.OutOfMemoryError\nfin\n";
+        assert_eq!(read(late).unwrap(), "java.lang.OutOfMemoryError");
+        assert_eq!(read("[main/INFO] todo bien\nJava Exit code: 1\n"), None);
+        assert_eq!(cause(&dir.path().join("no"), None), None);
     }
 
     #[test]

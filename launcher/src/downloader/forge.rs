@@ -23,7 +23,7 @@ const MAIN_CLASS: &str = "org.openforgevr.forge.ForgeLauncher";
 const LAUNCHER_JAR: &str = "hacks/forge-launcher.jar";
 
 /// Cambia con el formato de `forge-steps.txt`, que entiende `ForgeLauncher.java`.
-pub(super) const STEPS_FORMAT: u32 = 2;
+pub(super) const STEPS_FORMAT: u32 = 3;
 
 type Archive = zip::ZipArchive<std::fs::File>;
 
@@ -109,6 +109,7 @@ pub(super) async fn plan(
     config: &Config,
     mc_version: &str,
     client_jar: &Path,
+    mappings: Option<&super::game::Artifact>,
     progress: &Progress,
 ) -> Result<LoaderPlan> {
     let build = config.forge(mc_version)?;
@@ -158,7 +159,20 @@ pub(super) async fn plan(
 
     let patch = dir.join("forge-client.lzma");
     write_atomic(&patch, &read(&mut archive, "data/client.lzma")?)?;
-    let steps = steps(&profile, &info, &library_dir, client_jar, &patch)?;
+    let (steps, mappings_file) = steps(
+        &profile,
+        &info,
+        &library_dir,
+        client_jar,
+        &patch,
+        mappings.map(|m| m.sha1.as_str()),
+    )?;
+    // Así no la baja Java al abrir el juego: allí un corte de red lo cerraba.
+    if let (Some(file), Some(mappings)) = (mappings_file, mappings) {
+        progress.stage("Nombres de Minecraft", mappings.size);
+        let checksum = Checksum::Sha1(mappings.sha1.clone());
+        download(http, &mappings.url, &file, &checksum, progress).await?;
+    }
     let steps_file = dir.join("forge-steps.txt");
     write_atomic(&steps_file, steps.as_bytes())?;
 
@@ -213,14 +227,16 @@ fn prepare(archive: &mut Archive, library_dir: &Path, libraries: &[Library]) -> 
     Ok(())
 }
 
-/// El formato está descrito en `ForgeLauncher.java`.
+/// El formato está descrito en `ForgeLauncher.java`. También dice dónde espera Forge
+/// los nombres de Mojang, si los usa tal como se descargan.
 fn steps(
     profile: &InstallProfile,
     info: &VersionJson,
     library_dir: &Path,
     client_jar: &Path,
     patch: &Path,
-) -> Result<String> {
+    mappings_sha1: Option<&str>,
+) -> Result<(String, Option<PathBuf>)> {
     let library = |name: &str| -> Result<String> {
         let path = safe_join(library_dir, &artifact_path(name)?)?;
         Ok(path.display().to_string())
@@ -255,6 +271,7 @@ fn steps(
     };
 
     let mut lines = Vec::new();
+    let mut mappings_file = None;
     for step in &profile.processors {
         if step
             .sides
@@ -278,10 +295,18 @@ fn steps(
                 .skip_while(|a| *a != "--output")
                 .nth(1)
                 .context("un paso de Forge no dice qué archivo crea")?;
-            lines.push(format!("out={}", fill(output)?));
+            let path = fill(output)?;
+            lines.push(format!("out={path}"));
+            let has = |text: &str| step.args.iter().any(|a| a == text);
             let hash = format!("{}_SHA", output.trim_matches(['{', '}']));
             if let Some(sha1) = values.get(hash.as_str()) {
                 lines.push(format!("sha1={sha1}"));
+            } else if let Some(sha1) = mappings_sha1
+                && has("DOWNLOAD_MOJMAPS")
+                && !has("--sanitize")
+            {
+                lines.push(format!("sha1={sha1}"));
+                mappings_file = Some(PathBuf::from(path));
             }
         }
         for (output, sha1) in &step.outputs {
@@ -298,7 +323,7 @@ fn steps(
     lines.push(format!("main={}", info.main_class));
     lines.extend(info.arguments.game.iter().map(|a| format!("game={a}")));
     lines.push(String::new());
-    Ok(lines.join("\n"))
+    Ok((lines.join("\n"), mappings_file))
 }
 
 /// Ajustes que Forge necesita en Android; los que ya haya no se tocan.
@@ -352,9 +377,34 @@ mod tests {
         ] {
             let version_dir = dir.join("versions").join(mc_version);
             let client = version_dir.join("client.jar");
-            let plan = plan(&http, &paths, &config, mc_version, &client, &progress)
-                .await
-                .unwrap();
+            let info: serde_json::Value = {
+                let list: serde_json::Value =
+                    super::super::game::json(&http, super::super::game::MANIFEST)
+                        .await
+                        .unwrap();
+                let entry = list["versions"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|v| v["id"] == mc_version)
+                    .unwrap();
+                super::super::game::json(&http, entry["url"].as_str().unwrap())
+                    .await
+                    .unwrap()
+            };
+            let mappings =
+                serde_json::from_value(info["downloads"]["client_mappings"].clone()).unwrap();
+            let plan = plan(
+                &http,
+                &paths,
+                &config,
+                mc_version,
+                &client,
+                Some(&mappings),
+                &progress,
+            )
+            .await
+            .unwrap();
             assert_eq!(plan.generated.len(), 1);
             let steps = std::fs::read_to_string(version_dir.join("forge-steps.txt")).unwrap();
             let values = |key| steps.lines().filter_map(move |l| l.strip_prefix(key));
@@ -362,6 +412,10 @@ mod tests {
             for path in values("cp=") {
                 assert!(Path::new(path).exists(), "{path}");
             }
+            // La 1.21.11 los modifica, así que los tiene que preparar Forge.
+            let ready =
+                values("out=").any(|p| p.ends_with("-mappings.txt") && Path::new(p).exists());
+            assert_eq!(ready, mc_version == "1.20.1");
             assert_eq!(values("main=").collect::<Vec<_>>(), [main]);
             // Lo que se crea al abrir el juego no se puede descargar.
             for path in values("classpath=") {

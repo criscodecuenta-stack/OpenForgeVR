@@ -87,10 +87,10 @@ index 0000000..9b01d7e
 +}
 diff --git a/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java b/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java
 new file mode 100644
-index 0000000..b6893e1
+index 0000000..a775280
 --- /dev/null
 +++ b/forge_launcher/src/main/java/org/openforgevr/forge/ForgeLauncher.java
-@@ -0,0 +1,160 @@
+@@ -0,0 +1,179 @@
 +// SPDX-License-Identifier: LGPL-3.0-only
 +package org.openforgevr.forge;
 +
@@ -179,7 +179,7 @@ index 0000000..b6893e1
 +        if (!ready) {
 +            for (int i = 0; i < steps.size(); i++) {
 +                System.out.println("[OpenForge] Preparando Forge: paso " + (i + 1) + " de " + steps.size());
-+                if (!steps.get(i).canSkip()) run(steps.get(i));
++                if (!steps.get(i).canSkip()) runWithRetries(steps.get(i));
 +            }
 +        }
 +        for (Path jar : classpath) addToClasspath(jar);
@@ -200,6 +200,25 @@ index 0000000..b6893e1
 +        append.invoke(loader, jar.toString());
 +        System.setProperty("java.class.path",
 +                System.getProperty("java.class.path") + File.pathSeparator + jar);
++    }
++
++    /** Alguno descarga de Mojang con las esperas de Java, que por defecto no acaban nunca. */
++    private static void runWithRetries(Step step) throws Throwable {
++        boolean downloads = step.args.contains("DOWNLOAD_MOJMAPS");
++        if (downloads) {
++            System.setProperty("sun.net.client.defaultConnectTimeout", "20000");
++            System.setProperty("sun.net.client.defaultReadTimeout", "30000");
++        }
++        for (int attempt = 1; ; attempt++) {
++            try {
++                run(step);
++                return;
++            } catch (Exception e) {
++                if (!downloads || attempt == 3) throw e;
++                System.out.println("[OpenForge] Intento " + attempt + " fallido: " + e);
++                Thread.sleep(2000L * attempt);
++            }
++        }
 +    }
 +
 +    private static void run(Step step) throws Throwable {

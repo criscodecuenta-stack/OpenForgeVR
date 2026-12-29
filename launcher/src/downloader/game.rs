@@ -16,7 +16,7 @@ use crate::config::Config;
 use crate::paths::{Paths, safe_join, write_atomic};
 use crate::profiles::Loader;
 
-const MANIFEST: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+pub(super) const MANIFEST: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
 const RESOURCES: &str = "https://resources.download.minecraft.net";
 const FABRIC_META: &str = "https://meta.fabricmc.net/v2/versions/loader";
 const PARALLEL: usize = 8;
@@ -54,14 +54,15 @@ struct AssetIndexRef {
 #[derive(Deserialize)]
 struct VersionDownloads {
     client: Artifact,
+    client_mappings: Option<Artifact>,
 }
 
 #[derive(Clone, Deserialize)]
-struct Artifact {
+pub(super) struct Artifact {
     path: Option<String>,
-    sha1: String,
-    size: u64,
-    url: String,
+    pub sha1: String,
+    pub size: u64,
+    pub url: String,
 }
 
 #[derive(Deserialize)]
@@ -285,7 +286,17 @@ pub async fn install(
     let plan = match loader {
         Loader::Fabric => fabric_plan(http, config, mc_version).await?,
         Loader::Forge => {
-            forge::plan(http, paths, config, mc_version, &client_jar, progress).await?
+            let mappings = version.downloads.client_mappings.as_ref();
+            forge::plan(
+                http,
+                paths,
+                config,
+                mc_version,
+                &client_jar,
+                mappings,
+                progress,
+            )
+            .await?
         }
     };
     let mut libraries = plan.libraries;
