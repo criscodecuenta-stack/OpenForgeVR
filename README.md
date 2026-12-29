@@ -20,6 +20,8 @@ Las siguientes versiones las descarga la propia app al abrirse.
 - **Fabric** (recomendado): de la 1.19.2 a la 1.21.11, con Sodium, Lithium y otros.
 - **Forge** (experimental): 1.20.1 con Embeddium, y 1.21.11 con menos mods.
 - Buscador de mods de Modrinth.
+- **Chat de voz** con Simple Voice Chat: la app pide permiso para el micrófono y lo deja listo para hablar. El servidor también necesita el mod.
+- Botón **Informar de un fallo**: abre GitHub con el error de la última partida, sin datos personales.
 - Memoria y distancia de dibujado recomendadas para tus gafas. Se pueden cambiar, pero el juego podría fallar.
 
 El acceso con cuenta de Microsoft todavía no está disponible: solo hay modo sin conexión.

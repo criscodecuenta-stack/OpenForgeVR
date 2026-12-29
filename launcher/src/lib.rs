@@ -8,7 +8,9 @@ mod java_bridge;
 mod mod_manager;
 mod paths;
 mod profiles;
+mod report;
 mod updater;
+mod voice;
 
 use std::sync::Mutex;
 
@@ -108,6 +110,8 @@ pub fn run() {
             commands::list_mods,
             commands::install_mod,
             commands::remove_mod,
+            commands::bug_report,
+            commands::send_report,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar OpenForge VR");

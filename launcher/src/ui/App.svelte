@@ -6,6 +6,7 @@
   import Login from "./lib/Login.svelte";
   import Mods from "./lib/Mods.svelte";
   import ProfilePanel from "./lib/ProfilePanel.svelte";
+  import Report from "./lib/Report.svelte";
 
   let status = $state(null);
   let profiles = $state([]);
@@ -145,6 +146,7 @@
         {status.account.username}
         <span class="text-muted">{status.account.kind === "offline" ? "sin conexión" : "Microsoft"}</span>
       </p>
+      <button class="btn shrink-0" onclick={() => (dialog = "report")}>Informar de un fallo</button>
       <button class="btn" disabled={busy || playing} onclick={logout}>Salir</button>
     </header>
 
@@ -229,7 +231,9 @@
   </div>
 {/if}
 
-{#if dialog === "update"}
+{#if dialog === "report"}
+  <Report profile={selectedName} onclose={() => (dialog = null)} />
+{:else if dialog === "update"}
   <Dialog title="OpenForge VR {update}" action="Actualizar" cancel="Más tarde" onconfirm={confirm} onclose={() => (dialog = null)}>
     <p>Hay una versión nueva y ya está descargada. La app se cerrará para instalarla; después, vuelve a abrirla. Tus perfiles y mundos se conservan.</p>
   </Dialog>

@@ -100,6 +100,9 @@
           {#if mod.other_version}
             <p class="text-sm text-ember">Es para otra versión de Minecraft u otro cargador. Quítalo si el juego no arranca.</p>
           {/if}
+          {#if mod.file_name.startsWith("voicechat-")}
+            <p class="text-sm text-muted">El micrófono se activa solo al hablar. El servidor también necesita este mod.</p>
+          {/if}
         </div>
         {#if mod.required}
           <span class="shrink-0 text-sm text-muted">Necesario para VR</span>

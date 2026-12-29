@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: LGPL-3.0-only -->
 <script>
-  let { title, action, cancel = "Cancelar", onconfirm, onclose, valid = true, children } = $props();
+  let { title, action, cancel = "Cancelar", onconfirm, onclose, valid = true, wide = false, children } = $props();
   let dialog;
 
   $effect(() => dialog.showModal());
@@ -14,7 +14,7 @@
 <dialog
   bind:this={dialog}
   {onclose}
-  class="m-auto w-full max-w-sm rounded-xl bg-panel p-6 text-ink backdrop:bg-black/60"
+  class="m-auto w-full {wide ? 'max-w-2xl' : 'max-w-sm'} rounded-xl bg-panel p-6 text-ink backdrop:bg-black/60"
 >
   <form onsubmit={submit}>
     <h2 class="text-xl font-semibold">{title}</h2>

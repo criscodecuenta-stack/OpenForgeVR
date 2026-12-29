@@ -1,5 +1,5 @@
 diff --git a/build.gradle b/build.gradle
-index 76916f8..32ea7bd 100644
+index 76916f8..bbe99e6 100644
 --- a/build.gradle
 +++ b/build.gradle
 @@ -1,15 +1,16 @@
@@ -34,8 +34,12 @@ index 76916f8..32ea7bd 100644
  }
  
  build {
-@@ -52,5 +55,7 @@ dependencies {
+@@ -50,7 +53,11 @@ dependencies {
+     implementation("commons-codec:commons-codec:1.15")
+     implementation("androidx.annotation:annotation:1.7.1")
      implementation("androidx.core:core:1.13.1")
++    // Para pedir el permiso del micrófono; en la app ya viene con Tauri.
++    compileOnly("androidx.activity:activity:1.10.1")
      implementation("com.microsoft.azure:msal4j:1.17.2")
      implementation("com.github.Mathias-Boulay:android_gamepad_remapper:2.0.3")
 -    implementation("blank:unity-classes")
@@ -282,10 +286,10 @@ index 6cddf23..c24969f 100644
 +include ":forge_launcher"
  
 diff --git a/src/main/AndroidManifest.xml b/src/main/AndroidManifest.xml
-index 48eed87..906ae0e 100644
+index 48eed87..44bf787 100644
 --- a/src/main/AndroidManifest.xml
 +++ b/src/main/AndroidManifest.xml
-@@ -1,5 +1,50 @@
+@@ -1,5 +1,54 @@
 -<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 -    package="pojlib.android">
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -300,6 +304,10 @@ index 48eed87..906ae0e 100644
 +    <!-- Para que la app se actualice a sí misma (pojlib.game.AppUpdater). -->
 +    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 +    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
++
++    <!-- Solo se pide si el perfil tiene un mod de chat de voz (pojlib.game.GameClient). -->
++    <uses-permission android:name="android.permission.RECORD_AUDIO" />
++    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 +
 +    <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
 +
@@ -975,13 +983,14 @@ index 0000000..0e12c3e
 +}
 diff --git a/src/main/java/pojlib/game/GameClient.java b/src/main/java/pojlib/game/GameClient.java
 new file mode 100644
-index 0000000..f77315b
+index 0000000..56259dc
 --- /dev/null
 +++ b/src/main/java/pojlib/game/GameClient.java
-@@ -0,0 +1,185 @@
+@@ -0,0 +1,220 @@
 +// SPDX-License-Identifier: LGPL-3.0-only
 +package pojlib.game;
 +
++import android.Manifest;
 +import android.app.Activity;
 +import android.app.ActivityManager;
 +import android.app.ApplicationExitInfo;
@@ -989,16 +998,22 @@ index 0000000..f77315b
 +import android.content.Context;
 +import android.content.Intent;
 +import android.content.ServiceConnection;
++import android.content.pm.PackageManager;
 +import android.os.Handler;
 +import android.os.IBinder;
 +import android.os.Looper;
 +import android.os.RemoteException;
 +import android.util.Log;
 +
++import androidx.activity.ComponentActivity;
++import androidx.activity.result.ActivityResultLauncher;
++import androidx.activity.result.contract.ActivityResultContracts;
 +import androidx.annotation.Keep;
 +
 +import org.json.JSONException;
++import org.json.JSONObject;
 +
++import java.util.ArrayList;
 +import java.util.List;
 +
 +/**
@@ -1026,6 +1041,34 @@ index 0000000..f77315b
 +    public static void launch(Activity activity, String requestJson) throws JSONException {
 +        if (current != null) throw new IllegalStateException("Minecraft ya está abierto");
 +        Connection connection = new Connection(activity, new GameConfig(requestJson));
++        if (new JSONObject(requestJson).getBoolean("microphone")
++                && activity instanceof ComponentActivity
++                && activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
++                != PackageManager.PERMISSION_GRANTED) {
++            askMicrophone((ComponentActivity) activity, connection);
++        } else {
++            start(activity, connection);
++        }
++    }
++
++    /** Sin micrófono también se puede jugar: el juego se abre conteste lo que conteste. */
++    private static void askMicrophone(ComponentActivity activity, Connection connection) {
++        List<ActivityResultLauncher<String>> request = new ArrayList<>();
++        request.add(activity.getActivityResultRegistry().register("openforge.microphone",
++                new ActivityResultContracts.RequestPermission(), granted -> {
++                    Log.i(TAG, "Micrófono permitido: " + granted);
++                    request.get(0).unregister();
++                    try {
++                        start(activity, connection);
++                    } catch (RuntimeException e) {
++                        Log.e(TAG, "No se pudo abrir el juego", e);
++                        onGameCrashed(e.getMessage());
++                    }
++                }));
++        request.get(0).launch(Manifest.permission.RECORD_AUDIO);
++    }
++
++    private static void start(Activity activity, Connection connection) {
 +        Intent intent = new Intent(activity, GameService.class);
 +        if (!connection.context.bindService(intent, connection, Context.BIND_AUTO_CREATE)) {
 +            connection.context.unbindService(connection);

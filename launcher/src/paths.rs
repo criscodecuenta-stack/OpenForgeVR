@@ -59,6 +59,10 @@ impl Paths {
     pub fn version(&self, mc_version: &str) -> Result<PathBuf> {
         safe_join(&self.files.join("versions"), mc_version)
     }
+    /// Registro de la última partida; lo escribe `Logger` de Pojlib.
+    pub fn game_log(&self) -> PathBuf {
+        self.files.join("latestlog.txt")
+    }
     pub fn logs(&self) -> PathBuf {
         self.files.join("logs")
     }

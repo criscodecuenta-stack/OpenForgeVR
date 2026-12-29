@@ -26,6 +26,8 @@ Gafas admitidas: Quest 2, Pro, 3 y 3S.
 | `launcher/quest_mods.json` | Vivecraft y mods de optimización por versión, con hash. Lo genera `scripts/update-quest-mods.py` desde `Pojlib/mods.json` | |
 | `launcher/src/device.rs` | Modelo de las gafas y ajustes recomendados (memoria y distancia) | |
 | `launcher/src/updater.rs` | Busca y descarga versiones nuevas de la app en GitHub | |
+| `launcher/src/report.rs` | Informes de fallos: limpia el registro y crea el enlace a GitHub | |
+| `launcher/src/voice.rs` | Chat de voz: permiso del micrófono y ajustes de Simple Voice Chat | |
 | `launcher/bundled/` | Vivecraft para Forge, compilado aquí; va dentro de la app | |
 | `patches/`, `scripts/sources.txt` | Nuestros cambios en Pojlib y Vivecraft. En git no van los forks: los crea `scripts/fetch-sources.sh` | |
 | `scripts/export-patches.sh` | Actualiza `patches/` tras cambiar un fork | |
@@ -145,6 +147,17 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 - Android solo acepta un APK con la misma firma. La primera vez pide permiso para instalar aplicaciones.
 - La etiqueta tiene que ser `vX.Y.Z`.
 
+## Chat de voz (`voice.rs`, `pojlib.game.GameClient`)
+- Si el perfil tiene un mod con «voice» en el nombre, `GameClient` pide `RECORD_AUDIO` antes de abrir el juego. Si se niega, se juega igual.
+- Simple Voice Chat empieza silenciado y con pulsar para hablar. `voice::write_config` lo cambia una vez a activación por voz; después manda el jugador (`onboarding_finished=true`).
+- `config_version=1` es obligatorio: sin él, el mod migra el archivo y repite su asistente (comprobado en el PC con la 2.6.28).
+- Sus librerías nativas son de glibc y no cargan en Android. Opus tiene versión en Java dentro del mod.
+
+## Informes de fallos (`report.rs`, `Report.svelte`)
+- La app no envía nada: abre `update_repo`/issues/new con el texto puesto. Nunca incluir un token de GitHub en la app.
+- Todo pasa por `clean()` antes de recortarse. Si el registro gana un dato personal nuevo, añadirlo ahí y en su prueba.
+- Límite: GitHub no acepta enlaces de más de 8 KB.
+
 ## Cambios del fork de Pojlib
 
 - Fuera Unity: `UnityPlayerActivity` y `unity-classes.jar`.
@@ -159,6 +172,9 @@ Pojlib guarda sus `.so` en Git LFS. Si el enlazador dice `unknown directive: ver
 - Si los avisos `xrPathToString … hotbarNext` de Vivecraft (cientos por partida) afectan a los controles.
 - Que `GameActivity` se abra inmersiva desde el panel 2D y que Horizon OS vuelva al launcher al salir.
 - Que SIGTERM guarde el mundo; almacén seguro de tokens; permisos y arranque de la JVM.
+
+- Chat de voz: permiso, micrófono por OpenSL y voz en un servidor con el mod (0.3.0).
+- Que «Informar de un fallo» abra el navegador (0.3.0).
 
 ## Pendiente del usuario
 

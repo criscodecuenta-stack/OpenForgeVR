@@ -43,6 +43,8 @@ pub struct LaunchRequest {
     pub main_class: String,
     pub classpath: Vec<PathBuf>,
     pub jvm_args: Vec<String>,
+    /// Un mod de voz lo usa: Java pide permiso antes de abrir el juego.
+    pub microphone: bool,
     pub game_dir: PathBuf,
     pub assets_dir: PathBuf,
     pub asset_index: String,
@@ -134,6 +136,10 @@ pub fn launch(app: &AppHandle, class: &str, request: &LaunchRequest) -> Result<(
         set_state(GameState::Idle);
     }
     result
+}
+
+pub fn open_url(app: &AppHandle, url: &str) -> Result<()> {
+    platform::open_url(app, url)
 }
 
 pub fn stop(app: &AppHandle, class: &str) -> Result<()> {

@@ -14,7 +14,7 @@ use crate::downloader::{self, Progress};
 use crate::java_bridge::{self, GameState, LaunchRequest};
 use crate::mod_manager::{self, InstalledMod, SearchHit, quest};
 use crate::profiles::{Loader, Profile, Tuning};
-use crate::updater;
+use crate::{report, updater, voice};
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -269,6 +269,7 @@ pub async fn launch_game(app: AppHandle, state: State<'_, AppState>, name: Strin
     if profile.loader == Loader::Forge {
         downloader::forge::write_config(&profile.game_dir)?;
     }
+    voice::write_config(&profile.game_dir)?;
     let tuning = state.device.tuning(&profile);
     // Solo cuando cambia: si no, se perdería la que el jugador ponga dentro del juego.
     let new_distance = profile.applied_distance != Some(tuning.render_distance);
@@ -284,6 +285,7 @@ pub async fn launch_game(app: AppHandle, state: State<'_, AppState>, name: Strin
             .map(|p| state.paths.files.join(p))
             .collect(),
         jvm_args: info.jvm_args,
+        microphone: voice::needs_microphone(&profile.game_dir),
         game_dir: profile.game_dir,
         assets_dir: state.paths.assets(),
         asset_index: info.asset_index,
@@ -359,4 +361,60 @@ pub fn remove_mod(state: State<'_, AppState>, name: String, file_name: String) -
         .unwrap()
         .edit(&name, |p| result = mod_manager::remove(p, &file_name))?;
     Ok(result?)
+}
+
+/// Texto que se adjuntaría a un informe; la interfaz lo enseña antes de abrir GitHub.
+#[tauri::command]
+pub async fn bug_report(state: State<'_, AppState>, name: Option<String>) -> Reply<String> {
+    let device = &state.device;
+    let mut facts = vec![
+        ("OpenForge VR", VERSION.to_owned()),
+        (
+            "Gafas",
+            format!("{}, {} MB", device.model, device.memory_mb),
+        ),
+    ];
+    if let Some(name) = name {
+        let profile = profile(&state, &name)?;
+        let tuning = device.tuning(&profile);
+        let mods: Vec<String> = mod_manager::list(&profile)?
+            .into_iter()
+            .map(|m| m.file_name.trim_end_matches(".jar").to_owned())
+            .collect();
+        facts.push((
+            "Perfil",
+            format!("{} con {}", profile.mc_version, profile.loader.id()),
+        ));
+        facts.push((
+            "Ajustes",
+            format!("{} MB, {} chunks", tuning.ram_mb, tuning.render_distance),
+        ));
+        // Con muchos mods la lista no dejaría sitio para el error.
+        let list: String = mods.join(", ").chars().take(700).collect();
+        facts.push(("Mods", format!("{} ({list})", mods.len())));
+    }
+    if let GameState::Crashed { reason } = java_bridge::state() {
+        facts.push(("Cierre", reason));
+    }
+    let account = state.auth.lock().await.account();
+    Ok(report::build(
+        &facts,
+        &state.paths.game_log(),
+        account.as_ref().map(|a| a.username.as_str()),
+    ))
+}
+
+/// Abre GitHub con el informe escrito. Publicarlo lo decide la persona.
+#[tauri::command]
+pub async fn send_report(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    description: String,
+    report: String,
+) -> Reply<()> {
+    let url = report::issue_url(&state.config.update_repo, &description, &report)?;
+    tokio::task::spawn_blocking(move || java_bridge::open_url(&app, url.as_str()))
+        .await
+        .map_err(anyhow::Error::from)??;
+    Ok(())
 }

@@ -73,6 +73,35 @@ pub fn install_update(app: &AppHandle, class: &str, apk: String) -> Result<()> {
     })
 }
 
+/// Abre el navegador de las gafas.
+pub fn open_url(app: &AppHandle, url: &str) -> Result<()> {
+    let url = url.to_owned();
+    on_activity(app, "android.net.Uri", move |env, activity, uri_class| {
+        let url = env.new_string(url)?;
+        let uri = env
+            .call_static_method(
+                uri_class,
+                "parse",
+                "(Ljava/lang/String;)Landroid/net/Uri;",
+                &[JValue::Object(&url)],
+            )?
+            .l()?;
+        let action = env.new_string("android.intent.action.VIEW")?;
+        let intent = env.new_object(
+            "android/content/Intent",
+            "(Ljava/lang/String;Landroid/net/Uri;)V",
+            &[JValue::Object(&action), JValue::Object(&uri)],
+        )?;
+        env.call_method(
+            activity,
+            "startActivity",
+            "(Landroid/content/Intent;)V",
+            &[JValue::Object(&intent)],
+        )?;
+        Ok(())
+    })
+}
+
 /// Ejecuta `action` en el hilo de la actividad y espera el resultado.
 fn on_activity<F>(app: &AppHandle, class: &str, action: F) -> Result<()>
 where
